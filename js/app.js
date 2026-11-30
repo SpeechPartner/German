@@ -325,7 +325,7 @@
   var TAB_ORDER = TABS.map(function (t) { return t[0]; });
   // Zinnen en Gesprek staan niet in de veeg-volgorde: die bereik je met een tik
   // Veeg-volgorde: Zinnen vooraan, Gesprek achteraan. Vastlopen en Info doen niet mee.
-  var SWIPE_TABS = ["zinnen", "onderwerpen", "bouwen", "reageren", "leren", "regels", "uitspraak", "gesprek"];
+  var SWIPE_TABS = ["zinnen", "vastlopen", "onderwerpen", "bouwen", "reageren", "leren", "regels", "uitspraak", "gesprek"];
   function tabIdx(t) { return TAB_ORDER.indexOf(t); }
   // Pagina wisselen: de knoppen onderaan verdwijnen en de nieuwe pagina verschijnt zacht.
   // Geen omslag-animatie meer.
@@ -2277,6 +2277,8 @@
     var hit = null;
     allItems().forEach(function (it) { if (!hit && clean(it.es) === t) hit = it; });
     if (!hit) allItems().forEach(function (it) { if (!hit && norm(it.es) === n) hit = it; });
+    // De noodzinnen (nood.js) staan ook in de vertaling van het gesprek, zodat dezelfde zin overal hetzelfde vertaalt
+    if (!hit && typeof NOOD !== "undefined" && NOOD.zinnen) NOOD.zinnen.forEach(function (g) { if (!hit && g.z && g.z.es && (clean(g.z.es) === t || norm(g.z.es) === n)) hit = { m: g.z, es: g.z.es }; });
     if (hit) return { text: L(hit.m), whole: true, es: hit.es };
     var r = findReact(n);
     if (r) return { text: L(r.m), whole: true, es: r.es };
@@ -2752,7 +2754,7 @@
   var WH_MODELS = { tiny: "onnx-community/whisper-tiny", base: "onnx-community/whisper-base" };
 
   // Diagnose: elke stap van de spraakroute wordt genoteerd, zodat een fout precies aan te wijzen is.
-  var APP_VERSION = "3.12";
+  var APP_VERSION = "3.13";
   // Versies waarvoor gebruikers de app opnieuw op hun beginscherm moeten zetten (oude icoon weg, nieuwe erop).
   // Bij zo'n update verschijnt eenmalig een melding met uitleg.
   var REINSTALL_VERSIONS = [];
