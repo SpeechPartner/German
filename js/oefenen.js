@@ -99,7 +99,7 @@ var OEFEN = (function () {
   // Bij een fout antwoord krijg je een nieuwe kans: de partner reageert met één zin en je kiest opnieuw (zelfde beurt).
   // fouten = het aantal foute antwoorden in dit gesprek, deze meegeteld. 1e: "Wat bedoel je?", 2e: "Gaat het goed?",
   // 3e: de partner sluit het gesprek respectvol af.
-  var MAX_FOUT = 3, MAX_MATIG = 3;
+  var MAX_FOUT = 3, MAX_MATIG = 2;
   function reactie(sc, vers, beurt, opt, fouten, matigen) {
     if (opt.k === "fout") {
       var n = Math.min(Math.max(fouten || 1, 1), MAX_FOUT), sl = sc.u ? SLUIT_FOUT_U : SLUIT_FOUT;
@@ -108,12 +108,11 @@ var OEFEN = (function () {
     if (opt.k === "matig") {
       var b = sc.versies[vers][beurt], m = Math.max(matigen || 1, 1);
       var em = sc.u ? EMOTIE_U : EMOTIE;
-      // eerste korte antwoord: een passende vraag, zodat je het gesprek weer op gang kunt brengen
-      if (m === 1 && b && b.h) return { lijnen: [b.h], verder: false, opnieuw: true };
-      // tweede korte antwoord: de partner laat merken hoe dat overkomt, maar vraagt het nog één keer (laatste kans)
-      if (m < MAX_MATIG && b && b.h) return { lijnen: [em[beurt % em.length], b.h], verder: false, opnieuw: true };
-      // derde korte antwoord: de partner rondt af
-      return { lijnen: [em[(beurt + 1) % em.length]].concat(opt.r || []), verder: false, opnieuw: false };
+      // (matigen telt per beurt: de app zet de teller terug op 0 als het gesprek naar de volgende beurt gaat)
+      // eerste korte antwoord in deze beurt: een passende vraag, zodat je het gesprek weer op gang kunt brengen
+      if (m < MAX_MATIG && b && b.h) return { lijnen: [b.h], verder: false, opnieuw: true };
+      // tweede korte antwoord in dezelfde beurt: de partner laat merken hoe dat overkomt en rondt af
+      return { lijnen: [em[beurt % em.length]].concat(opt.r || []), verder: false, opnieuw: false };
     }
     var volgende = opt.k === "goed" && beurt + 1 < sc.versies[vers].length;
     return { lijnen: (opt.r || []).slice(), verder: volgende, opnieuw: false };
