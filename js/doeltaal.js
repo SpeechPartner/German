@@ -61,7 +61,7 @@ var DOELTAAL = (function () {
        "Un outil gratuit pour parler espagnol, même si tu ne le maîtrises pas encore. Il contient des phrases toutes prêtes et un entraîneur de conversation. L'application fonctionne sur ton téléphone, sans compte et sans serveur."],
     "Oefenen met kaarten, een quiz en grammatica.":
       ["Oefenen met kaarten en een quiz.", "Practise with flashcards and a quiz.", "Üben mit Karteikarten und einem Quiz.", "S'entraîner avec des cartes et un quiz."],
-    "Geen gesprek nog. Tik op de microfoon en zeg bijvoorbeeld ¿Qué tal?": null
+    "Nog geen gesprek. Tik op de microfoon en zeg bijvoorbeeld ¿Qué tal?": null
   };
   // Uitlegregels en onderdelen die vervallen (over Zin bouwen, Regels en grammatica)
   var DROP = [];

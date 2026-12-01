@@ -91,8 +91,9 @@
   UI["Man (Estoy cansado)"] = gl(["Man", "Male", "Männlich", "Masculin", "Hombre"], 0);
   UI["Vrouw (Estoy cansada)"] = gl(["Vrouw", "Female", "Weiblich", "Féminin", "Mujer"], 1);
   var VBZ = { de: "Wie geht's?", fr: "Ça va ?", en: "How are you?", nl: "Hoe gaat het?" }[T];
-  UI["Geen gesprek nog. Tik op de microfoon en zeg bijvoorbeeld ¿Qué tal?"] = {
-    nl: "Geen gesprek nog. Tik op de microfoon en zeg bijvoorbeeld: " + VBZ, en: "No conversation yet. Tap the microphone and say for example: " + VBZ,
+  // Sleutel moet gelijk zijn aan de tekst in app.js (zie tests/test-apps.js: geen Spaanse voorbeeldzin in de interface)
+  UI["Nog geen gesprek. Tik op de microfoon en zeg bijvoorbeeld ¿Qué tal?"] = {
+    nl: "Nog geen gesprek. Tik op de microfoon en zeg bijvoorbeeld: " + VBZ, en: "No conversation yet. Tap the microphone and say for example: " + VBZ,
     de: "Noch kein Gespräch. Tippe auf das Mikrofon und sag zum Beispiel: " + VBZ, fr: "Pas encore de conversation. Touche le micro et dis par exemple : " + VBZ,
     es: "Todavía no hay conversación. Toca el micrófono y di por ejemplo: " + VBZ };
   // Herkenning van partnerzinnen met Spaanse patronen vervalt; de zin zelf wordt nog wel herkend
