@@ -85,6 +85,7 @@
     return b;
   }
   // Ara in de koptekst: sprongetje bij een goed antwoord, ondersteboven hangen bij een fout antwoord (speels.js)
+  window.SP_PFX = PFX; window.SP_DOEL = DOELC;   // voor speels.js (ara): eigen opslagsleutel en doeltaal
   function mascotte(goed) { try { if (window.SP_MASCOTTE) window.SP_MASCOTTE.antwoord(!!goed); } catch (e) {} }
   function speakBtn(text) {
     var b = el("button", "speak", "🔊");
@@ -345,7 +346,7 @@
   var TAB_ORDER = TABS.map(function (t) { return t[0]; });
   // Zinnen en Gesprek staan niet in de veeg-volgorde: die bereik je met een tik
   // Veeg-volgorde: Zinnen vooraan, Gesprek achteraan. Vastlopen en Info doen niet mee.
-  var SWIPE_TABS = ["zinnen", "vastlopen", "onderwerpen", "bouwen", "reageren", "leren", "regels", "uitspraak", "gesprek"];
+  var SWIPE_TABS = ["zinnen", "onderwerpen", "bouwen", "reageren", "leren", "regels", "uitspraak", "gesprek"];
   function tabIdx(t) { return TAB_ORDER.indexOf(t); }
   // Pagina wisselen: de knoppen onderaan verdwijnen en de nieuwe pagina verschijnt zacht.
   // Geen omslag-animatie meer.
@@ -376,6 +377,7 @@
     return function () { S.tab = nt; S.build = null; render(); window.scrollTo(0, 0); };
   }
   function go(tab) {
+    if (tab === "vastlopen") { S.zinVast = true; tab = "zinnen"; }   // Vastlopen staat op de pagina Zinnen
     if (typeof prRelease === "function") prRelease();
     // De belpagina van Nood is alleen te zien direct na de dubbele bevestiging
     S.noodBel = null; S.noodVraag = null; S.noodWis = false;
@@ -453,7 +455,8 @@
     nav.innerHTML = "";
     dock.innerHTML = "";
     TABS.forEach(function (t) {
-      if (t[0] === "info") return;   // Info staat niet meer onderaan: die opent u via het ?-knopje in de banner
+      if (t[0] === "info") return;   // Info staat niet meer onderaan: die opent u via het i-knopje in de banner
+      if (t[0] === "vastlopen") return;   // Vastlopen is een knop op de pagina Zinnen (naast Doorvragen)
       var where = DOCK_POS[t[0]] && dockOk ? dock : nav;
       var cls = DOCK_POS[t[0]] && dockOk ? "dock-btn " + DOCK_POS[t[0]] + (t[0] === "nood" ? " dock-nood" : "") + (S.tab === t[0] ? " active" : "") : (S.tab === t[0] ? "active small" : "small");
       var b = btn(t[0] === "nood" ? L(NOOD.ui.tab) : T(t[1]), cls, function () { go(t[0]); });
@@ -476,10 +479,15 @@
   function viewZinnen() {
     var w = el("div");
     var row = el("div", "chips");
+    var vastBtn = function () { row.appendChild(btn(T("Vastlopen"), S.zinVast ? "primary small" : "small", function () { S.zinVast = true; render(); })); };
     Object.keys(PHRASES).forEach(function (cat) {
-      row.appendChild(btn(T(cat), S.cat === cat ? "primary small" : "small", function () { S.cat = cat; render(); }));
+      row.appendChild(btn(T(cat), !S.zinVast && S.cat === cat ? "primary small" : "small", function () { S.cat = cat; S.zinVast = false; render(); }));
+      if (cat === "Doorvragen") vastBtn();
     });
+    if (!PHRASES["Doorvragen"]) vastBtn();
     w.appendChild(row);
+    // Vastlopen: zinnen voor als je even niets weet, op dezelfde pagina
+    if (S.zinVast) { w.appendChild(viewVastlopen()); return w; }
     var canBuild = (IS_ES ? BUILDABLE_CATS : globalThis.BOUW_SRC.cats).indexOf(S.cat) >= 0;
     var shown = 0;
     if (S.cat === "Gesprek openen") { w.appendChild(openersCard()); shown++; }
@@ -2147,6 +2155,21 @@
   // Hoofdletter aan het begin van een zin (ook na een ¿ of ¡)
   function capSent(s) { return String(s).replace(/^([¿¡]?)(\S)/, function (m, q, c) { return q + c.toUpperCase(); }); }
 
+  // Onbekend woord in de eigen taal: vervoegde vorm (huurde -> huren) of samenstelling (keelpijn -> keel + pijn).
+  // Samenstellingen alleen naar Spaans of Frans ("dolor de garganta", "mal de gorge") en Engels ("throat pain").
+  function afgeleid(w, l, d) {
+    if (typeof LEMMA === "undefined") return null;
+    var bekend = function (x) { return d[x] !== undefined; };
+    var lem = LEMMA.zoek(w, l, bekend);
+    if (lem) return { v: d[lem], uitleg: lem };
+    if (typeof SPLITS === "undefined" || !/^(es|fr|en)$/.test(DOELC)) return null;
+    var delen = SPLITS.splits(w, l, bekend);
+    if (!delen) return null;
+    var vert = delen.map(function (x) { return String(d[x]).split(/[;,\/]/)[0].trim(); });
+    var kern = vert[vert.length - 1], rest = vert.slice(0, -1);
+    var v = DOELC === "en" ? rest.concat([kern]).join(" ") : kern + " de " + rest.reverse().join(" de ");
+    return { v: v, uitleg: delen.join(" + ") };
+  }
   function wordByWord(t) {
     var ph = PHRASES_BY_LANG[lang];
     var d = DICTS[lang];
@@ -2167,7 +2190,11 @@
       if (matched) continue;
       var w = words[i];
       if (d[w] !== undefined) { out.push(d[w]); parts.push(w + " = " + d[w]); }
-      else { out.push("?"); parts.push(w + " = ?"); missing.push(w); }
+      else {
+        var afg = afgeleid(w, lang, d);
+        if (afg) { out.push(afg.v); parts.push(w + " = " + afg.v + " (" + afg.uitleg + ")"); }
+        else { out.push("?"); parts.push(w + " = ?"); missing.push(w); }
+      }
       i++;
     }
     fixSpanishArticles(out);
@@ -2465,6 +2492,10 @@
       var v = lw[norm(w)] !== undefined ? lw[norm(w)] : rev[w];
       if (v === undefined) v = revNorm(rev)[norm(w)]; // ook zonder accenten getypt (rapido = rápido)
       var inf = null;
+      if (v === undefined && IS_ES && typeof ES_LEMMA !== "undefined") { // eerst met de vormleer van de app (pidió -> pedir)
+        var rnl = revNorm(rev), lh = ES_LEMMA.herken(w, function (x) { return rev[x] !== undefined || rnl[norm(x)] !== undefined; });
+        if (lh) { inf = lh[0].v; v = rev[inf] !== undefined ? rev[inf] : rnl[norm(inf)]; }
+      }
       if (v === undefined && IS_ES) { // vervoegde vorm: zoek het hele werkwoord op (trabaja -> trabajar)
         var rn = revNorm(rev), nw = norm(w);
         VERB_ENDS.some(function (e) {
@@ -2875,6 +2906,15 @@
       "standalone: " + (!!navigator.standalone) + " | model: " + store.get("whModel", "-") + " | ready: " + WH.ready + "\n" +
       (WH_LOG.length ? WH_LOG.join("\n") : "(nog geen stappen)");
   }
+  // Knop onder "Geen spraak gehoord (opname 0 s)": het stappenverslag van de opname kopiëren, om mee te sturen
+  function whRapportKnop() {
+    var b = btn(T("Foutrapport kopiëren"), "small", function () {
+      var tekst = whReport();
+      var ok = function () { b.textContent = T("Gekopieerd. Plak het in een bericht, dan kan de fout worden opgezocht."); };
+      try { navigator.clipboard.writeText(tekst).then(ok, function () { window.prompt("", tekst); }); } catch (e) { window.prompt("", tekst); }
+    });
+    return b;
+  }
   window.addEventListener("error", function (e) { whLog("JS-fout: " + (e && e.message)); });
   window.addEventListener("unhandledrejection", function (e) { whLog("Promise-fout: " + (e && e.reason && (e.reason.message || e.reason))); });
 
@@ -2993,6 +3033,30 @@
 
   // Opnemen op iPhone: het geluid wordt rechtstreeks als ruwe samples opgevangen (geen bestand
   // dat achteraf gedecodeerd moet worden), daarna naar 16 kHz gebracht en op volume gebracht.
+  // Volgorde: eerst de microfoon, daarna pas de audio-motor. Een audio-motor die vóór de microfoon
+  // start, kan op de iPhone niet meer opstarten ("Failed to start the audio device") en het systeem
+  // sluit dan de microfoon. Gaat de microfoon toch dicht voordat er geluid binnenkomt, dan begint de
+  // app één keer helemaal opnieuw met een verse microfoon en audio-motor.
+  function whSessie() {
+    var s = navigator.audioSession;
+    return s ? "; geluidssessie: " + s.type + "/" + (s.state || "?") : "";
+  }
+  function whOpruimen() {
+    clearTimeout(WH.watch);
+    try { WH.proc.onaudioprocess = null; WH.src.disconnect(); WH.proc.disconnect(); } catch (e) {}
+    if (WH.rec) { try { WH.rec.ondataavailable = null; WH.rec.stop(); } catch (e) {} WH.rec = null; }
+    WH.chunks = [];
+    if (WH.stream) { WH.stream.getTracks().forEach(function (t) { t.onended = null; t.stop(); }); WH.stream = null; }
+    if (WH.ac) { var oud = WH.ac; WH.ac = null; oud.onstatechange = null; try { oud.close().catch(function () {}); } catch (e) {} }
+  }
+  function whOpnieuw(reden) {
+    if (WH.opnieuw || !S.wrec || (WH.pcm && WH.pcm.length)) return false;
+    WH.opnieuw = true;
+    whLog(reden + "; opnieuw beginnen met een verse microfoon");
+    whOpruimen();
+    setTimeout(function () { if (S.wrec) whVang(); }, 400);
+    return true;
+  }
   function whStart() {
     if (!store.get("whModel", null)) { S.whAsk = true; S.note = ""; go("gesprek"); scrollGesprekEnd(); return; }
     if (!WH.ready) {
@@ -3003,20 +3067,29 @@
       return;
     }
     if (WH.starting) return;
+    WH.opnieuw = false; WH.pcm = [];
+    whLog("opname gevraagd" + whSessie());
+    whVang();
+  }
+  function whVang() {
     WH.starting = true;
     var AC = window.AudioContext || window.webkitAudioContext;
-    var ac = null;
-    try { ac = new AC(); ac.resume(); } catch (e) { ac = null; whLog("AudioContext FOUT: " + e.message); }
-    whLog("opname gevraagd; audio: " + (ac ? ac.state + " " + ac.sampleRate + " Hz" : "geen"));
     navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true } }).then(function (stream) {
       WH.starting = false;
+      if (WH.opnieuw && !S.wrec) { stream.getTracks().forEach(function (t) { t.stop(); }); return; }   // intussen gestopt
       WH.stream = stream; WH.pcm = [];
       var trk = stream.getAudioTracks()[0];
-      whLog("microfoon ok: " + (trk ? trk.label + " (" + trk.readyState + ")" : "geen spoor"));
-      if (trk) { trk.onended = function () { whLog("microfoonspoor BEEINDIGD door het systeem"); }; trk.onmute = function () { whLog("microfoon gedempt door het systeem"); }; }
+      whLog("microfoon ok: " + (trk ? trk.label + " (" + trk.readyState + ")" : "geen spoor") + whSessie());
+      if (trk && trk.readyState !== "live" && !WH.opnieuw) {
+        S.wrec = true; S.listening = true;
+        if (whOpnieuw("microfoon was al dicht")) return;
+      }
+      if (trk) {
+        trk.onended = function () { whLog("microfoonspoor BEEINDIGD door het systeem"); whOpnieuw("microfoon gesloten voor er geluid was"); };
+        trk.onmute = function () { whLog("microfoon gedempt door het systeem"); };
+      }
 
-      // Route 1: ruwe samples via de audio-motor. Op iPhone kan die motor stilvallen zodra de
-      // microfoon start; daarom opnieuw starten, en zo nodig een nieuwe motor maken.
+      // Route 1: ruwe samples via de audio-motor, pas aangemaakt nu de microfoon loopt.
       function wire(ctx) {
         WH.ac = ctx; WH.rate = ctx.sampleRate;
         var src = ctx.createMediaStreamSource(stream);
@@ -3026,14 +3099,16 @@
         src.connect(proc); proc.connect(mute); mute.connect(ctx.destination);
         WH.src = src; WH.proc = proc;
         ctx.onstatechange = function () { whLog("audio-status: " + ctx.state); };
-        try { ctx.resume(); } catch (e) {}
+        try { var r = ctx.resume(); if (r && r.catch) r.catch(function (e) { whLog("audio-motor start FOUT: " + (e && e.message)); }); } catch (e) {}
         whLog("audio-motor gekoppeld: " + ctx.state + " " + ctx.sampleRate + " Hz");
       }
-      try { if (!ac) ac = new AC(); wire(ac); } catch (e) { whLog("audio-motor FOUT: " + e.message); }
+      try { wire(new AC()); } catch (e) { whLog("audio-motor FOUT: " + e.message); }
       WH.watch = setTimeout(function () {
         if (!S.wrec || WH.pcm.length) return;
-        whLog("geen samples na 0,8 s (status " + (WH.ac ? WH.ac.state : "-") + "); nieuwe audio-motor");
-        try { WH.proc.onaudioprocess = null; WH.src.disconnect(); WH.proc.disconnect(); WH.ac.close().catch(function () {}); } catch (e) {}
+        var live = WH.stream && WH.stream.getAudioTracks()[0] && WH.stream.getAudioTracks()[0].readyState === "live";
+        whLog("geen samples na 0,8 s (audio " + (WH.ac ? WH.ac.state : "-") + ", microfoon " + (live ? "open" : "dicht") + ")");
+        if (!live && whOpnieuw("microfoon dicht")) return;
+        try { WH.proc.onaudioprocess = null; WH.src.disconnect(); WH.proc.disconnect(); var oud = WH.ac; oud.onstatechange = null; oud.close().catch(function () {}); } catch (e) {}
         try { wire(new AC()); } catch (e) { whLog("nieuwe audio-motor FOUT: " + e.message); }
       }, 800);
 
@@ -3053,7 +3128,13 @@
     }).catch(function (e) {
       WH.starting = false;
       whLog("microfoon FOUT: " + (e && (e.name + " " + e.message)));
-      if (ac) { try { ac.close().catch(function () {}); } catch (x) {} }
+      if (WH.opnieuw) {
+        // de tweede poging mislukte: netjes stoppen zodat de gebruiker het opnieuw kan proberen
+        S.listening = false; S.wrec = false; S.whRapport = true;
+        S.note = T("Geen spraak gehoord. Probeer het opnieuw.");
+        updateMic(); go("gesprek"); scrollGesprekEnd();
+        return;
+      }
       S.note = T("Microfoon is niet toegestaan op deze pagina. Typ hieronder wat je gesprekspartner zei.");
       go("gesprek"); scrollGesprekEnd();
     });
@@ -3082,6 +3163,7 @@
     updateMic(); go("gesprek"); scrollGesprekEnd();
 
     function release() {
+      naOpname();
       if (WH.stream) { WH.stream.getTracks().forEach(function (t) { t.stop(); }); WH.stream = null; }
       if (WH.ac) { try { WH.ac.close().catch(function () {}); } catch (e) {} WH.ac = null; }
     }
@@ -3121,6 +3203,7 @@
       if (!out || out.length < 16000 * 0.3) {
         whLog("geen bruikbaar geluid uit beide routes");
         S.note = T("Geen spraak gehoord. Probeer het opnieuw.") + " (" + T("opname") + " 0 s)";
+        S.whRapport = true;
         go("gesprek"); scrollGesprekEnd(); return null;
       }
       // Eerst achtergrondgeluid dempen (brom, ruis), daarna pas het volume gelijkmaken.
@@ -3172,8 +3255,17 @@
     if (micDoel && micDoel.onText) micDoel.onText(t);
     else S.convo.push(makeTurn(herstelZin(t)));
   }
+  // Voorlezen stoppen voordat de microfoon aangaat (op de iPhone verstoort geluid dat nog speelt de opname)
+  function stilVoorOpname() {
+    try { if (window.PiperTTS) { if (PiperTTS.loslaten) PiperTTS.loslaten(); else PiperTTS.stop(); } } catch (e) {}
+    try { if (window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel(); } catch (e) {}
+    // De geluidssessie blijft op "auto": de iPhone schakelt zelf over op opnemen zodra de microfoon aangaat.
+  }
+  function naOpname() {}
   function startMic(opts) {
     if (S.listening) return;
+    stilVoorOpname();
+    S.whRapport = false;
     micDoel = opts && opts.onText ? opts : null;
     if (typeof prRelease === "function") prRelease();
     if (isIOS() && (window.AudioContext || window.webkitAudioContext) && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) { whStart(); return; }
@@ -3285,8 +3377,8 @@
            "Phrases toutes prêtes par situation, comme saluer, manger, le travail et les vacances, avec traduction et explication."),
       k: [m("Kies bovenaan een groep.", "Choose a group at the top.", "Wähle oben eine Gruppe.", "Choisis un groupe en haut."),
           m("Tik op het luidsprekertje om een zin te horen.", "Tap the speaker icon to hear a sentence.", "Tippe auf das Lautsprechersymbol, um einen Satz zu hören.", "Touche le haut-parleur pour entendre une phrase."),
-          m("Bij sommige zinnen kun je met 'Bouw verder' zelf een zin maken.", "For some sentences, 'Continue' lets you make your own sentence.", "Bei manchen Sätzen kannst du mit 'Weiter' deinen eigenen Satz bauen.", "Pour certaines phrases, « Continuer » te permet de faire ta propre phrase."),
-          m("Zinnen die je begrijpt verdwijnen. Zet ze terug via Instellingen.", "Sentences you understand disappear. Bring them back via Settings.", "Verstandene Sätze verschwinden. Hol sie über die Einstellungen zurück.", "Les phrases que tu comprends disparaissent. Remets-les via les réglages.")] },
+          m("Zinnen die je begrijpt verdwijnen. Zet ze terug via Instellingen.", "Sentences you understand disappear. Bring them back via Settings.", "Verstandene Sätze verschwinden. Hol sie über die Einstellungen zurück.", "Les phrases que tu comprends disparaissent. Remets-les via les réglages."),
+          m("Naast Doorvragen staat de knop Vastlopen: zinnen voor als je even niets weet.", "Next to Ask follow-ups is the Stuck button: phrases for when you don't know what to say.", "Neben Nachfragen steht der Knopf Hänger: Sätze, wenn dir nichts einfällt.", "À côté de Poser des questions se trouve le bouton Bloqué : des phrases pour quand tu ne sais plus quoi dire.")] },
     { n: m("Onderwerpen", "Topics", "Themen", "Sujets"),
       w: m("Vragen per onderwerp om een gesprek te beginnen of gaande te houden.",
            "Questions per topic to start or keep a conversation going.",
@@ -3299,6 +3391,7 @@
     { n: m("Vastlopen", "Stuck", "Hänger", "Bloqué"),
       w: m("Wat je zegt als je even niets weet.", "What to say when you don't know what to say.", "Was du sagst, wenn dir nichts einfällt.", "Que dire quand tu ne sais plus quoi dire."),
       k: [m("Een grote zin met luisterknop.", "A large sentence with a listen button.", "Ein großer Satz mit Hörknopf.", "Une grande phrase avec bouton d'écoute."),
+          m("Je vindt Vastlopen als knop bovenaan de pagina Zinnen, naast Doorvragen.", "You'll find Stuck as a button at the top of the Phrases page, next to Ask follow-ups.", "Du findest Hänger als Knopf oben auf der Seite Sätze, neben Nachfragen.", "Tu trouves Bloqué comme bouton en haut de la page Phrases, à côté de Poser des questions."),
           m("'Andere zin' laat een nieuwe zin zien.", "'Another phrase' shows a new one.", "'Anderer Satz' zeigt einen neuen.", "« Autre phrase » en affiche une nouvelle."),
           m("Onderaan staat de volledige lijst.", "The full list is at the bottom.", "Unten steht die vollständige Liste.", "La liste complète est en bas.")] },
     { n: m("Nood", "Emergency", "Notfall", "Urgence"),
@@ -3369,9 +3462,11 @@
             m("Wis alle gegevens: wist alles van deze app op je toestel. Tik twee keer om het te bevestigen.", "Delete all data: erases everything from this app on your device. Tap twice to confirm.", "Alle Daten löschen: löscht alles von dieser App auf deinem Gerät. Zweimal tippen zum Bestätigen.", "Effacer toutes les données : efface tout de cette application sur ton appareil. Touche deux fois pour confirmer."),
             m("'Begrepen items resetten' zet de begrepen items terug. 'Voortgang resetten' wist je voortgang.", "'Reset understood items' brings back the understood items. 'Reset progress' clears your progress.", "'Verstandene zurücksetzen' holt die verstandenen Elemente zurück. 'Fortschritt zurücksetzen' löscht deinen Fortschritt.", "« Réinitialiser les éléments compris » remet les éléments compris. « Réinitialiser la progression » efface ta progression.")] },
       { h: m("Handig om te weten", "Good to know", "Gut zu wissen", "Bon à savoir"),
-        k: [m("De tabbladen staan altijd op dezelfde plek. Info opent met het ?-knopje in de banner.", "The tabs always stay in the same place. Info opens with the ? button in the banner.", "Die Reiter bleiben immer an derselben Stelle. Info öffnest du mit dem ?-Knopf im Banner.", "Les onglets restent toujours au même endroit. Info s'ouvre avec le bouton ? dans la bannière."),
+        k: [m("De tabbladen staan altijd op dezelfde plek. Info opent met het i-knopje in de banner.", "The tabs always stay in the same place. Info opens with the i button in the banner.", "Die Reiter bleiben immer an derselben Stelle. Info öffnest du mit dem i-Knopf im Banner.", "Les onglets restent toujours au même endroit. Info s'ouvre avec le bouton i dans la bannière."),
+        m("Het ?-knopje rechtsboven op elke pagina opent een kaart met uitleg over die pagina. Sluit hem met het kruisje.", "The ? button at the top right of each page opens a card explaining that page. Close it with the cross.", "Der ?-Knopf oben rechts auf jeder Seite öffnet eine Karte mit Erklärungen zu dieser Seite. Schließe sie mit dem Kreuz.", "Le bouton ? en haut à droite de chaque page ouvre une carte qui explique cette page. Ferme-la avec la croix."),
             m("De onderste balk verdwijnt na een paar seconden. Tik op het belletje of scroll naar het einde van de pagina om hem terug te halen.", "The bottom bar disappears after a few seconds. Tap the bell or scroll to the end of the page to bring it back.", "Die untere Leiste verschwindet nach ein paar Sekunden. Tippe auf das Glöckchen oder scrolle bis zum Ende der Seite, um sie zurückzuholen.", "La barre du bas disparaît après quelques secondes. Touche la cloche ou fais défiler jusqu'à la fin de la page pour la faire revenir."),
-            m("De papegaai in de koptekst reageert op het gesprek. Tik erop: hij vliegt links, rechts of omhoog het scherm uit, maakt een rondje over het scherm, of gaat even ergens anders zitten. Daarna vliegt hij terug, soms een beetje klungelig, en soms verliest hij onderweg een veer. Open je de app, dan vliegt hij na 3 seconden van boven naar zijn stok. Bij een goed antwoord maakt hij een sprongetje, bij een fout antwoord hangt hij even ondersteboven aan zijn stok.", "The parrot in the header reacts to the conversation. Tap it: it flies off the screen to the left, right or top, does a loop across the screen, or sits somewhere else for a while. Then it flies back, sometimes a bit clumsily, and sometimes it loses a feather on the way. When you open the app, it flies down to its perch after 3 seconds. With a correct answer it does a little hop; with a wrong answer it hangs upside down from its perch for a moment.", "Der Papagei im Kopfbereich reagiert auf das Gespräch. Tippe darauf: Er fliegt nach links, rechts oder oben aus dem Bildschirm, dreht eine Runde über den Bildschirm oder setzt sich kurz woanders hin. Danach fliegt er zurück, manchmal etwas tollpatschig, und manchmal verliert er unterwegs eine Feder. Öffnest du die App, fliegt er nach 3 Sekunden von oben auf seine Stange. Bei einer richtigen Antwort macht er einen Hüpfer, bei einer falschen hängt er kurz kopfüber an seiner Stange.", "Le perroquet dans l'en-tête réagit à la conversation. Touche-le : il s'envole hors de l'écran par la gauche, la droite ou le haut, fait un tour de l'écran ou se pose un moment ailleurs. Puis il revient, parfois un peu maladroitement, et il perd parfois une plume en route. Quand tu ouvres l'application, il arrive d'en haut sur son perchoir après 3 secondes. Pour une bonne réponse il fait un petit saut ; pour une mauvaise réponse il se suspend un instant la tête en bas à son perchoir.")] }
+            m("De papegaai in de koptekst reageert op het gesprek. Tik erop: hij vliegt links, rechts of omhoog het scherm uit, maakt een rondje over het scherm, of gaat even ergens anders zitten. Daarna vliegt hij terug, soms een beetje klungelig, en soms verliest hij onderweg een veer. Open je de app, dan vliegt hij na 3 seconden van boven naar zijn stok. Bij een goed antwoord maakt hij een sprongetje, bij een fout antwoord hangt hij even ondersteboven aan zijn stok.", "The parrot in the header reacts to the conversation. Tap it: it flies off the screen to the left, right or top, does a loop across the screen, or sits somewhere else for a while. Then it flies back, sometimes a bit clumsily, and sometimes it loses a feather on the way. When you open the app, it flies down to its perch after 3 seconds. With a correct answer it does a little hop; with a wrong answer it hangs upside down from its perch for a moment.", "Der Papagei im Kopfbereich reagiert auf das Gespräch. Tippe darauf: Er fliegt nach links, rechts oder oben aus dem Bildschirm, dreht eine Runde über den Bildschirm oder setzt sich kurz woanders hin. Danach fliegt er zurück, manchmal etwas tollpatschig, und manchmal verliert er unterwegs eine Feder. Öffnest du die App, fliegt er nach 3 Sekunden von oben auf seine Stange. Bei einer richtigen Antwort macht er einen Hüpfer, bei einer falschen hängt er kurz kopfüber an seiner Stange.", "Le perroquet dans l'en-tête réagit à la conversation. Touche-le : il s'envole hors de l'écran par la gauche, la droite ou le haut, fait un tour de l'écran ou se pose un moment ailleurs. Puis il revient, parfois un peu maladroitement, et il perd parfois une plume en route. Quand tu ouvres l'application, il arrive d'en haut sur son perchoir après 3 secondes. Pour une bonne réponse il fait un petit saut ; pour une mauvaise réponse il se suspend un instant la tête en bas à son perchoir."),
+            m("De papegaai kijkt mee naar waar je tikt. 's Nachts (22 tot 6 uur) slaapt hij; tik om hem wakker te maken. 's Ochtends rekt hij zich uit. Bij 5 goede antwoorden op rij danst hij, bij 10 vallen er veren; bij een fout antwoord hangt hij ondersteboven. Was je lang weg, heb je lang niet geoefend of ben je op reis, dan zegt hij iets in een tekstwolkje; tik op het wolkje om het te sluiten. Op de Nood-pagina blijft hij rustig.", "The parrot looks towards where you tap. At night (10 pm to 6 am) it sleeps; tap to wake it. In the morning it stretches. After 5 correct answers in a row it dances, after 10 feathers fall; with a wrong answer it hangs upside down. If you've been away a long time, haven't practised for a while or are travelling, it says something in a speech bubble; tap the bubble to close it. On the Emergency page it stays calm.", "Der Papagei schaut dorthin, wo du tippst. Nachts (22 bis 6 Uhr) schläft er; tippe, um ihn zu wecken. Morgens streckt er sich. Nach 5 richtigen Antworten in Folge tanzt er, nach 10 fallen Federn; bei einer falschen Antwort hängt er kopfüber. Warst du lange weg, hast du länger nicht geübt oder bist du auf Reisen, sagt er etwas in einer Sprechblase; tippe auf die Blase, um sie zu schließen. Auf der Seite Notfall bleibt er ruhig.", "Le perroquet regarde là où tu touches. La nuit (de 22 h à 6 h), il dort ; touche-le pour le réveiller. Le matin, il s'étire. Après 5 bonnes réponses d'affilée, il danse ; après 10, des plumes tombent ; pour une mauvaise réponse, il se suspend la tête en bas. Si tu as été absent longtemps, que tu ne t'es pas entraîné depuis un moment ou que tu es en voyage, il dit quelque chose dans une bulle ; touche la bulle pour la fermer. Sur la page Urgence, il reste calme.")] }
     ] };
   // Info als boekje: vaste bladgrootte, lange onderdelen verdeeld over meerdere bladen.
   // Over de maker, bronnen en licenties en de versie blijven onderaan als vaste kaarten staan.
@@ -3933,6 +4028,7 @@
       w.appendChild(ws);
     }
     if (S.note) w.appendChild(el("div", "bad", S.note));
+    if (S.note && S.whRapport) w.appendChild(whRapportKnop());
     var heeftSR = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
     if (!heeftSR && !isIOS()) w.appendChild(el("div", "note", T("Spraak hangt af van je browser. Het typvak werkt altijd.")));
 
@@ -4146,6 +4242,7 @@
     });
     w.appendChild(lijst);
     if (S.note) w.appendChild(el("div", "bad", S.note));
+    if (S.note && S.whRapport) w.appendChild(whRapportKnop());
     if (isIOS()) {
       if (S.whAsk) w.appendChild(whConsentCard());
       else if (store.get("whModel", null) && !WH.ready && !WH.pending) whLoadWithNote();
@@ -4213,6 +4310,7 @@
 
   function prStartRecording(onStop) {
     if (!navigator.mediaDevices || !window.MediaRecorder) return Promise.resolve(false);
+    stilVoorOpname();
     // Geen ruis- of echo-onderdrukking (die dempen een gesprekspartner op afstand),
     // en het signaal wordt versterkt en begrensd zodat de partner goed hoorbaar is.
     var constraints = { audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true } };
@@ -4235,6 +4333,7 @@
       prRec.ondataavailable = function (e) { prChunks.push(e.data); };
       prRec.onstop = function () {
         rawStream.getTracks().forEach(function (t) { t.stop(); });
+        naOpname();
         if (ctx && ctx.state !== "closed") { try { ctx.close().catch(function () {}); } catch (e) {} }
         if (prUrl) URL.revokeObjectURL(prUrl);
         var prBlob = new Blob(prChunks, { type: prRec.mimeType || "audio/webm" });
@@ -4320,7 +4419,7 @@
   function prRecordBlock(target) {
     var box = el("div");
     var row = el("div", "chips");
-    var recB = btn("● " + T("Opnemen"), "primary small", null);
+    var recB = btn("● " + T("Opnemen"), "primary small opname-knop", null);
     var stopB = btn("■ " + T("Stop"), "small", null);
     var playB = btn("▶ " + T("Mijn opname"), "small", null);
     stopB.disabled = true; playB.disabled = true;
@@ -4523,7 +4622,7 @@
     var rc = el("div", "card");
     rc.appendChild(el("div", "nl", T("Jouw antwoord:")));
     var fb = el("div");
-    var mic = btn("🎤 " + T("Spreek"), "primary small", null);
+    var mic = btn("🎤 " + T("Spreek"), "primary small opname-knop", null);
     var pass = btn(T("Ik heb het gezegd"), "small", function () { PR.dt++; render(); });
     pass.style.display = "none";
     var status = el("span", "note", "");
@@ -4753,6 +4852,7 @@
     renderNav();
     var view = document.getElementById("view");
     view.innerHTML = "";
+    if (S.tab === "vastlopen") { S.tab = "zinnen"; S.zinVast = true; }
     view.appendChild(S.build ? viewBuilder() : VIEWS[S.tab]());
     paginaVraagteken(view);
     updateMic();
@@ -4781,6 +4881,23 @@
     document.removeEventListener("keydown", gidsEsc);
   }
   function gidsEsc(e) { if (e.key === "Escape") sluitPaginaGids(); }
+  // Laat punten weg die (bijna) hetzelfde zeggen als een eerder punt: vergelijkt de belangrijke woorden van de Nederlandse tekst
+  var GIDS_STOP = " de het een en of je jij u op in om te van met als dan die dat dit is zijn wordt naar bij voor ook nog er aan je kunt kun tik tikt hier daar alle elke";
+  function gidsWoorden(t) {
+    return String(t || "").toLowerCase().replace(/[^a-zà-ÿ0-9 ]+/g, " ").split(/\s+/).filter(function (w) { return w.length > 2 && GIDS_STOP.indexOf(" " + w + " ") < 0; });
+  }
+  function gidsUniek(lijst) {
+    var uit = [], sets = [];
+    lijst.forEach(function (st) {
+      var w = gidsWoorden(st.nl);
+      var dubbel = sets.some(function (o) {
+        var n = w.filter(function (x) { return o.indexOf(x) >= 0; }).length;
+        return w.length && o.length && n / Math.min(w.length, o.length) >= 0.6;
+      });
+      if (!dubbel) { uit.push(st); sets.push(w); }
+    });
+    return uit;
+  }
   function toonPaginaGids(tab) {
     sluitPaginaGids();
     var pg = paginaGids(tab);
@@ -4799,37 +4916,39 @@
     x.onclick = sluitPaginaGids;
     kop.appendChild(x);
     k.appendChild(kop);
-    if (pg.g) {
-      k.appendChild(el("p", "gids-wat", L(pg.g.w)));
-      if (pg.g.k && pg.g.k.length) {
-        k.appendChild(el("h3", "", T("Zo gebruik je deze pagina")));
-        var ul = el("ul", "gids-lijst");
-        pg.g.k.forEach(function (x2) { ul.appendChild(el("li", "", L(x2))); });
-        k.appendChild(ul);
+    // Kort en zonder dubbele uitleg: wat de pagina is, de vaste punten uit de tabbladuitleg (of anders de stappen),
+    // en op Gesprek alleen de stappen van het onderdeel dat open staat (Chat, Tolkmodus of Oefenen).
+    // De volledige handleiding staat in Info.
+    var mag = function (st) { return !(typeof DOELTAAL !== "undefined" && DOELTAAL.vervalt && DOELTAAL.vervalt(st)); };
+    if (pg.g) k.appendChild(el("p", "gids-wat", L(pg.g.w)));
+    var hoofd = pg.stappen.filter(function (sec) { return sec.t.nl === pg.naam; })[0];
+    var punten = gidsUniek(((pg.g && pg.g.k && pg.g.k.length) ? pg.g.k : (hoofd ? hoofd.s : [])).filter(mag));
+    if (punten.length) {
+      k.appendChild(el("h3", "", T("Zo gebruik je deze pagina")));
+      var ol = el("ol", "help-steps gids-lijst");
+      punten.forEach(function (st) { ol.appendChild(el("li", "", L(st))); });
+      k.appendChild(ol);
+    }
+    var deelNaam = tab === "gesprek" ? { chat: "Gesprek: chat", tolk: "Gesprek: tolkmodus", oefen: "Gesprek: oefenen" }[gMode()] : null;
+    var deel = deelNaam ? pg.stappen.filter(function (sec) { return sec.t.nl === deelNaam; })[0] : null;
+    if (deel) {
+      var eigen = gidsUniek(punten.concat(deel.s.filter(mag))).slice(punten.length);
+      if (eigen.length) {
+        k.appendChild(el("h3", "", L(deel.t).replace(/^[^:]+:\s*/, "").replace(/^./, function (c) { return c.toUpperCase(); })));
+        var ol2 = el("ol", "help-steps gids-deel");
+        eigen.forEach(function (st) { ol2.appendChild(el("li", "", L(st))); });
+        k.appendChild(ol2);
       }
     }
-    if (pg.stappen.length) {
-      k.appendChild(el("h3", "", T("Stap voor stap")));
-      pg.stappen.forEach(function (sec, i) {
-        var d = el("details", "help-sec");
-        if (i === 0 && pg.stappen.length === 1) d.open = true;
-        d.appendChild(el("summary", "", L(sec.t)));
-        var ol = el("ol", "help-steps");
-        sec.s.forEach(function (st) {
-          if (typeof DOELTAAL !== "undefined" && DOELTAAL.vervalt && DOELTAAL.vervalt(st)) return;
-          ol.appendChild(el("li", "", L(st)));
-        });
-        d.appendChild(ol);
-        k.appendChild(d);
-      });
-    }
+    var meer = btn(T("Meer uitleg in Info"), "small gids-meer", function () { sluitPaginaGids(); go("info"); });
+    k.appendChild(meer);
     ov.appendChild(k);
     document.body.appendChild(ov);
     document.addEventListener("keydown", gidsEsc);
     x.focus();
   }
   function paginaVraagteken(view) {
-    var tab = S.build ? "bouwen" : S.tab;
+    var tab = S.build ? "bouwen" : (S.tab === "zinnen" && S.zinVast ? "vastlopen" : S.tab);
     if (!paginaGids(tab)) return;
     var b = el("button", "pagina-hulp", "?");
     b.type = "button";
@@ -4962,6 +5081,13 @@
     if (papRust) {
       papRust.checked = !!store.get("papRust", true);
       papRust.onchange = function () { store.set("papRust", papRust.checked); document.body.setAttribute("data-pap-rust", papRust.checked ? "1" : "0"); };
+    }
+    // Papegaai zegt iets in een tekstwolkje (lang weg, lang niet geoefend, op reis); standaard aan; speels.js leest data-pap-praat
+    var papPraat = document.getElementById("papPraat");
+    document.body.setAttribute("data-pap-praat", store.get("papPraat", true) ? "1" : "0");
+    if (papPraat) {
+      papPraat.checked = !!store.get("papPraat", true);
+      papPraat.onchange = function () { store.set("papPraat", papPraat.checked); document.body.setAttribute("data-pap-praat", papPraat.checked ? "1" : "0"); };
     }
     // Natuurlijke stem (Piper): alleen na toestemming
     var pOk = document.getElementById("piperOk");

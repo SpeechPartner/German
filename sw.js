@@ -1,12 +1,13 @@
 // Service worker: maakt de app offline bruikbaar.
 // BELANGRIJK: verhoog CACHE_VERSION bij elke nieuwe versie, anders blijft de oude versie op het toestel.
-const CACHE_VERSION = "speechpartner-de-v3.18.10";
+const CACHE_VERSION = "speechpartner-de-v3.18.18";
 const ASSETS = [
   "./",
   "./index.html",
   "./css/app.css",
   "./css/speels.css",
   "./js/speels.js",
+  "./js/ara3d.js",
   "./js/doel.js",
   "./js/doeltaal.js",
   "./js/i18n-es.js",
@@ -34,9 +35,11 @@ const ASSETS = [
   "./js/dict.js",
   "./js/nl-es.js",
   "./js/es-nl.js",
+  "./js/zin-lex-groot.js",
   "./js/zin-lex.js",
   "./js/zin-gender.js", "./js/woorden-alledaags.js", "./js/namen.js",
   "./js/zin-core.js",
+  "./js/vormen.js",
   "./js/zin-out.js",
   "./js/zin-in.js",
   "./js/situaties.js",
@@ -69,7 +72,8 @@ const ASSETS = [
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/apple-touch-icon.png",
-  "./icons/logo.png"
+  "./icons/logo.png",
+  "./icons/ara.png"
 ];
 
 self.addEventListener("install", (event) => {

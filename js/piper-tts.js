@@ -117,7 +117,12 @@
     }
     return speler;
   }
-  function ontgrendel() {
+  // Knoppen die de microfoon aanzetten: daar géén stil geluid of stille stem starten. Op de iPhone kan dat
+  // tegelijk met het aanzetten van de microfoon de opname verstoren (stilte of een afgebroken opname).
+  var MIC_KNOP = "#mbtn, .mic-btn, .tolk-mic, .opname-knop";
+  function ontgrendel(e) {
+    var doel = e && e.target;
+    if (doel && doel.closest && doel.closest(MIC_KNOP)) return;
     var sp = maakSpeler();
     if (sp && !vrij && !cur) {
       try {
@@ -140,6 +145,15 @@
     gen++;
     opruimen();
     if (cur) { try { cur.pause(); } catch (e) {} cur = null; }
+  }
+  // Vóór het opnemen: de vaste speler en de ingebouwde stem helemaal loslaten. Op de iPhone kan een speler die
+  // (stil) heeft afgespeeld de microfoon blokkeren: de opname blijft dan leeg ("opname 0 s"). Bij de volgende tik
+  // na het opnemen wordt het geluid weer vrijgegeven.
+  function loslaten() {
+    stop();
+    if (speler) { try { speler.pause(); speler.removeAttribute("src"); speler.load(); } catch (e) {} }
+    vrij = false; sysVrij = false;
+    try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
   }
 
   if (typeof document !== "undefined" && document.addEventListener) {
@@ -198,5 +212,5 @@
   }
   var UIL_STEM = { direct: 0, reserveSnel: 0 };   // tellers voor de test
 
-  window.PiperTTS = { speak: speak, stop: stop, voices: VOICES, setAllowed: setAllowed, prepare: prepare, isReady: isReady, ontgrendel: ontgrendel, voorbereid: voorbereid, inGeheugen: inGeheugen, tellers: UIL_STEM, zetSnel: function (ms) { SNEL = ms; } };
+  window.PiperTTS = { speak: speak, stop: stop, loslaten: loslaten, voices: VOICES, setAllowed: setAllowed, prepare: prepare, isReady: isReady, ontgrendel: ontgrendel, voorbereid: voorbereid, inGeheugen: inGeheugen, tellers: UIL_STEM, zetSnel: function (ms) { SNEL = ms; } };
 })();
