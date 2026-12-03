@@ -34,6 +34,11 @@ var ZINC = (function () {
     addIdx("de", e.de, es, e.dg === "pl"); if (e.dePl && e.dg !== "pl") { addIdx("de", e.dePl, es, true); if (!/[ns]$/.test(e.dePl)) addIdx("de", e.dePl + "n", es, true); }
     addIdx("fr", e.fr, es, e.frPlOnly); if (!e.frPlOnly) addIdx("fr", frPlural(e), es, true);
   });
+  (L.NOUN_ALIAS || []).forEach(function (x) {
+    var m = /^(en|de|fr):([^=]+)=([^:]+)(?::(.+))?$/.exec(x); if (!m || !NOUN[m[3]]) return;
+    if (!has(NIDX[m[1]], low(m[2]))) addIdx(m[1], m[2], m[3], false);
+    if (m[4] && !has(NIDX[m[1]], low(m[4]))) addIdx(m[1], m[4], m[3], true);
+  });
   var PERSON = {}; L.PERSON.split(" ").forEach(function (w) { PERSON[w] = 1; });
   var PROF = {}; L.PROFESSION.split(" ").forEach(function (w) { PROF[w] = 1; });
 
@@ -196,12 +201,106 @@ var ZINC = (function () {
     // de Franse tokenizer splitst "d'ici" in "d' ici": ook die vorm opnemen ("près d'ici")
     var frTok = low(f[3]).replace(/\b([dl])'/g, "$1' "); if (frTok !== low(f[3])) ADVIDX.fr[frTok] = ADVIDX.fr[frTok] || f[0];
   });
+  // Pijn: "me duele la garganta" = I have a sore throat = Ich habe Halsschmerzen = J'ai mal à la gorge = Ik heb keelpijn.
+  // en/de/nl: [lichaamsdeel, vaste uitdrukking of null, meervoud]; de: [deel, geslacht, samenstelling]; zonder samenstelling: "Mein Bein tut weh".
+  var PIJN = {
+    garganta: { es: "la garganta", en: ["throat", "a sore throat"], de: ["Hals", "m", "Halsschmerzen"], fr: "à la gorge", nl: ["keel", "keelpijn"] },
+    cabeza: { es: "la cabeza", en: ["head", "a headache"], de: ["Kopf", "m", "Kopfschmerzen"], fr: "à la tête", nl: ["hoofd", "hoofdpijn"] },
+    "estómago": { es: "el estómago", en: ["stomach", "a stomachache"], de: ["Bauch", "m", "Bauchschmerzen"], fr: "au ventre", nl: ["buik", "buikpijn"] },
+    espalda: { es: "la espalda", en: ["back", "backache"], de: ["Rücken", "m", "Rückenschmerzen"], fr: "au dos", nl: ["rug", "rugpijn"] },
+    muelas: { es: "las muelas", pl: true, en: ["teeth", "a toothache"], de: ["Zähne", "pl", "Zahnschmerzen"], fr: "aux dents", nl: ["kiezen", "kiespijn"] },
+    "oído": { es: "el oído", en: ["ear", "an earache"], de: ["Ohr", "n", "Ohrenschmerzen"], fr: "à l'oreille", nl: ["oor", "oorpijn"] },
+    pierna: { es: "la pierna", en: ["leg", null], de: ["Bein", "n", null], fr: "à la jambe", nl: ["been", null] },
+    brazo: { es: "el brazo", en: ["arm", null], de: ["Arm", "m", null], fr: "au bras", nl: ["arm", null] },
+    pie: { es: "el pie", en: ["foot", null], de: ["Fuß", "m", null], fr: "au pied", nl: ["voet", null] },
+    pies: { es: "los pies", pl: true, en: ["feet", null], de: ["Füße", "pl", null], fr: "aux pieds", nl: ["voeten", null] },
+    rodilla: { es: "la rodilla", en: ["knee", null], de: ["Knie", "n", null], fr: "au genou", nl: ["knie", null] },
+    mano: { es: "la mano", en: ["hand", null], de: ["Hand", "f", null], fr: "à la main", nl: ["hand", null] }
+  };
+  // bij iemand (vak of winkel): "beim Zahnarzt" = chez le dentiste = bij de tandarts = at the dentist; winkel = de zaak van die persoon
+  var BIJ = { dentista: {}, "médico": {}, "médica": {}, veterinario: {}, abogado: {}, panadero: { winkel: "panadería" }, carnicero: { winkel: "carnicería" }, peluquero: { winkel: "peluquería" } };
+  // lichaamsdeel breken/snijden: "Se ha roto el brazo" = He has broken his arm = Er hat sich den Arm gebrochen = Il s'est cassé le bras = Hij heeft zijn arm gebroken
+  var LIJF = {
+    brazo: { es: ["brazo", "m"], en: "arm", de: ["Arm", "m"], fr: ["bras", "m"], nl: "arm" },
+    pierna: { es: ["pierna", "f"], en: "leg", de: ["Bein", "n"], fr: ["jambe", "f"], nl: "been" },
+    pie: { es: ["pie", "m"], en: "foot", de: ["Fuß", "m"], fr: ["pied", "m"], nl: "voet" },
+    mano: { es: ["mano", "f"], en: "hand", de: ["Hand", "f"], fr: ["main", "f"], nl: "hand" },
+    dedo: { es: ["dedo", "m"], en: "finger", de: ["Finger", "m"], fr: ["doigt", "m"], nl: "vinger" },
+    "muñeca": { es: ["muñeca", "f"], en: "wrist", de: ["Handgelenk", "n"], fr: ["poignet", "m"], nl: "pols" },
+    tobillo: { es: ["tobillo", "m"], en: "ankle", de: ["Knöchel", "m"], fr: ["cheville", "f"], nl: "enkel" },
+    nariz: { es: ["nariz", "f"], en: "nose", de: ["Nase", "f"], fr: ["nez", "m"], nl: "neus" },
+    rodilla: { es: ["rodilla", "f"], en: "knee", de: ["Knie", "n"], fr: ["genou", "m"], nl: "knie" }
+  };
+  var LIJF_V = {
+    romper: { es: ["roto", "romp"], en: ["broken", "broke"], de: "gebrochen", fr: "cassé", nl: "gebroken" },
+    cortar: { es: ["cortado", "cort"], en: ["cut", "cut"], de: "geschnitten", fr: "coupé", nl: "gesneden", inDe: true }
+  };
+  // maat of verpakking + inhoud: "un vaso de agua" = a glass of water = ein Glas Wasser = un verre d'eau = een glas water
+  var HOUDER = { vaso: 1, taza: 1, botella: 1, kilo: 1, litro: 1, trozo: 1, lata: 1, caja: 1, copa: 1, plato: 1 };
+  var PIJN_ES = { garganta: "garganta", cabeza: "cabeza", estomago: "estómago", barriga: "estómago", tripa: "estómago", vientre: "estómago", espalda: "espalda",
+    muelas: "muelas", muela: "muelas", dientes: "muelas", oido: "oído", oidos: "oído", oreja: "oído", pierna: "pierna", brazo: "brazo", pie: "pie", pies: "pies", rodilla: "rodilla", mano: "mano" };
+  // Duur "sinds/al": desde hace un año = for a year (have been ...ing) = seit einem Jahr = depuis un an = al een jaar
+  var DUR = {
+    "año": { es: ["año", "años", "m"], en: ["year", "years"], de: ["Jahr", "Jahren", "n"], fr: ["an", "ans", "m"], nl: ["jaar", "jaar"] },
+    mes: { es: ["mes", "meses", "m"], en: ["month", "months"], de: ["Monat", "Monaten", "m"], fr: ["mois", "mois", "m"], nl: ["maand", "maanden"] },
+    semana: { es: ["semana", "semanas", "f"], en: ["week", "weeks"], de: ["Woche", "Wochen", "f"], fr: ["semaine", "semaines", "f"], nl: ["week", "weken"] },
+    "día": { es: ["día", "días", "m"], en: ["day", "days"], de: ["Tag", "Tagen", "m"], fr: ["jour", "jours", "m"], nl: ["dag", "dagen"] },
+    hora: { es: ["hora", "horas", "f"], en: ["hour", "hours"], de: ["Stunde", "Stunden", "f"], fr: ["heure", "heures", "f"], nl: ["uur", "uur"] },
+    minuto: { es: ["minuto", "minutos", "m"], en: ["minute", "minutes"], de: ["Minute", "Minuten", "f"], fr: ["minute", "minutes", "f"], nl: ["minuut", "minuten"] }
+  };
+  var NUMW = {
+    es: ["cero", "un", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez", "once", "doce"],
+    en: ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"],
+    de: ["null", "ein", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwölf"],
+    fr: ["zéro", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "onze", "douze"],
+    nl: ["nul", "een", "twee", "drie", "vier", "vijf", "zes", "zeven", "acht", "negen", "tien", "elf", "twaalf"]
+  };
+  var DUR_VZ = { es: "desde hace", en: "for", de: "seit", fr: "depuis", nl: "al" };
+  var DUR_EEN = { es: ["un", "una"], en: ["a", "a"], de: ["einem", "einer"], fr: ["un", "une"], nl: ["een", "een"] };
+  // zoek "desde hace un año" (enz.) in de tekst; geeft { dur: {n, u}, text: tekst zonder die woorden } of null
+  // soort "per": een periode (durante un año, for a year, ein Jahr lang, pendant un an, een jaar lang)
+  var PER_VZ = { es: "durante", en: "for", fr: "pendant" };
+  var DE_PER = { "año": ["Jahr", "Jahre", "ein"], mes: ["Monat", "Monate", "einen"], semana: ["Woche", "Wochen", "eine"], "día": ["Tag", "Tage", "einen"], hora: ["Stunde", "Stunden", "eine"], minuto: ["Minute", "Minuten", "eine"] };
+  function durIn(text, lang, soort) {
+    var units = {}, nums = {};
+    Object.keys(DUR).forEach(function (u) { units[fold(DUR[u][lang][0])] = u; units[fold(DUR[u][lang][1])] = u; });
+    if (lang === "de") { units.jahre = "año"; units.monate = "mes"; units.tage = "día"; }
+    if (lang === "fr") { units["annee"] = "año"; units["annees"] = "año"; }
+    NUMW[lang].forEach(function (w, i) { if (i) nums[fold(w)] = i; });
+    ({ es: ["una", "uno"], en: ["a", "an"], de: ["einem", "einer", "einen", "eine"], fr: ["une"], nl: [] })[lang].forEach(function (w) { nums[w] = 1; });
+    if (soort === "per") { units.jahre = "año"; units.monate = "mes"; units.tage = "día"; units.wochen = "semana"; units.stunden = "hora"; units.minuten = "minuto"; units.uren = "hora"; nums.einen = 1; nums.ein = 1; nums.eine = 1; nums.een = 1; }
+    var vz = soort === "per" ? PER_VZ[lang] : { es: "desde hace", en: "for", de: "seit", fr: "depuis", nl: "al" }[lang];
+    var achter = soort === "per" && (lang === "de" || lang === "nl");
+    if (!vz && !achter) return null;
+    var re = achter ? /(^|\s)(\S+)\s+(\S+?)\s+lang(?=[\s.,!?]|$)/i : new RegExp("(^|\\s)" + vz + "\\s+(\\S+)\\s+(\\S+?)(?=[\\s.,!?]|$)", "i");
+    var m = re.exec(String(text || ""));
+    if (!m) return null;
+    var nw = fold(m[2]), uw = fold(m[3]);
+    var n = /^\d+$/.test(nw) ? +nw : nums[nw];
+    if (!n || !has(units, uw)) return null;
+    return { dur: { n: n, u: units[uw] }, text: (text.slice(0, m.index) + text.slice(m.index + m[0].length)).replace(/\s+([.,!?])/g, "$1").replace(/\s+/g, " ").trim() };
+  }
+  function durUit(d, lang, soort) {
+    var e = DUR[d.u] && DUR[d.u][lang]; if (!e) return null;
+    if (soort === "per") {
+      var nr = function (l) { return d.n <= 12 ? NUMW[l][d.n] : String(d.n); };
+      if (lang === "de") { var dp = DE_PER[d.u]; return (d.n === 1 ? dp[2] + " " + dp[0] : nr("de") + " " + dp[1]) + " lang"; }
+      if (lang === "nl") return (d.n === 1 ? "een " + e[0] : nr("nl") + " " + e[1]) + " lang";
+      var g1 = e[2];
+      var num1 = d.n === 1 ? (lang === "en" && d.u === "hora" ? "an" : DUR_EEN[lang][g1 === "f" ? 1 : 0]) : nr(lang);
+      return PER_VZ[lang] + " " + num1 + " " + (d.n === 1 ? e[0] : e[1]);
+    }
+    var g = lang === "es" || lang === "de" || lang === "fr" ? e[2] : null;
+    var num = d.n === 1 ? (lang === "en" && d.u === "hora" ? "an" : DUR_EEN[lang][g === "f" ? 1 : 0]) : (d.n <= 12 ? NUMW[lang][d.n] : String(d.n));
+    return DUR_VZ[lang] + " " + num + " " + (d.n === 1 ? e[0] : e[1]);
+  }
   var TENER = {}, TIDX = { en: {}, de: {}, fr: {} };
   L.TENER.forEach(function (line) {
     var f = line.split("|");
     TENER[f[0]] = { en: f[1], de: f[2], fr: f[3] };
     TIDX.en[f[1]] = f[0]; TIDX.de[low(f[2].slice(2))] = f[0]; TIDX.fr[f[3]] = f[0];
   });
+  TIDX.en.scared = "miedo"; TIDX.en.frightened = "miedo";    // I'm scared of = I'm afraid of
   var WEATHER = {}, WIDX = { en: {}, de: {}, fr: {} };
   L.WEATHER.forEach(function (line) {
     var f = line.split("|"), k = fold(f[0]);
@@ -416,7 +515,13 @@ var ZINC = (function () {
     "durante": { en: "during", de: "während", fr: "pendant" },
     "en lugar de": { en: "instead of", de: "statt", fr: "au lieu de" },
     "dentro de": { en: "inside", de: "innerhalb", fr: "à l'intérieur de" },
-    "fuera de": { en: "outside", de: "außerhalb", fr: "en dehors de" }
+    "fuera de": { en: "outside", de: "außerhalb", fr: "en dehors de" },
+    // plaats (Duits met de derde naamval): debajo de la mesa = under the table = unter dem Tisch = sous la table
+    "debajo de": { en: "under", de: "unter", deCase: "dat", fr: "sous" },
+    "detrás de": { en: "behind", de: "hinter", deCase: "dat", fr: "derrière" },
+    "delante de": { en: "in front of", de: "vor", deCase: "dat", deIn: false, fr: "devant" },
+    "al lado de": { en: "next to", de: "neben", deCase: "dat", fr: "à côté de" },
+    "entre": { en: "between", de: "zwischen", deCase: "dat", fr: "entre" }
   };
   var PV = {
     soñar: { es: "con", en: "about", de: ["von", "dat"], fr: "de" },
@@ -477,6 +582,33 @@ var ZINC = (function () {
     ayudar: { es: "con", en: "with", de: ["bei", "dat"], fr: "à" },
     pensar: { es: "en", en: "about", de: ["an", "acc"], fr: "à" }
   };
+  // Andere woorden voor een bestaand bijvoeglijk naamwoord (sick -> enfermo), alleen voor het herkennen
+  (L.ADJ_ALIAS || []).forEach(function (x) {
+    var m = /^(en|de|fr):(.+)=(.+)$/.exec(x); if (!m || !has(ADJ, m[3])) return;
+    addA(m[1], m[2], m[3]); if (m[1] === "fr") addA("fr", frAdjPl(m[2]), m[3]);
+  });
+  // Voltooid deelwoord als bijvoeglijk naamwoord (The shop is closed, Le magasin est fermé, Das Geschäft ist geschlossen):
+  // voor elk werkwoord met een lijdend voorwerp dat nog geen eigen bijvoeglijk naamwoord heeft; als toestand (estar).
+  var PP_NIET = {};
+  ("ser estar haber tener ir venir poder deber querer saber gustar encantar parecer quedar llegar salir volver entrar pasar ocurrir " +
+   "vivir morir nacer dormir caminar correr andar viajar trabajar llover nevar soler necesitar hacer decir dar " +
+   "llamar esperar costar depender pertenecer actuar sufrir girar mirar escuchar soñar preguntar sentir jugar bailar cantar descansar").split(" ").forEach(function (v) { PP_NIET[v] = 1; });
+  Object.keys(VERB).forEach(function (v) {
+    if (/ /.test(v) || /se$/.test(v) || PP_NIET[v]) return;
+    var o = VERB[v]; if (!o.en || !o.de || !o.fr) return;
+    if (o.en.prt || o.de.aux === "s" || o.fr.aux === "e") return;                        // aussteigen, get off, descendre: geen toestand
+    if (o.en.past && !o.en.pp && !has(EN_PP, o.en.b)) return;                             // onregelmatig zonder bekend deelwoord
+    var es; try { es = esPP(v); } catch (e) { return; }
+    if (!es || !/o$/.test(es) || has(ADJ, es)) return;
+    var en = enPPf(o.en), de = dePP(o.de), fr = frPP(o.fr);
+    if (!en || !de || !fr || / /.test(de)) return;
+    if (has(AIDX.en, low(en)) || has(AIDX.de, low(de)) || has(AIDX.fr, low(fr))) return;
+    var a = { es: es, en: en, de: de, frm: fr, frf: /e$/.test(fr) ? fr : fr + "e", estar: true, before: false, pp: v };
+    ADJ[es] = a;
+    addA("en", en, es); addA("de", de, es); addA("fr", a.frm, es); addA("fr", a.frf, es); addA("fr", frAdjPl(a.frm), es); addA("fr", frAdjPl(a.frf), es);
+    ["e", "en", "er", "es", "em"].forEach(function (s) { addA("de", deAdjStem(de) + s, es); });
+  });
+
   return {
     PV: PV,
     GENP: GENP,
@@ -485,7 +617,7 @@ var ZINC = (function () {
     esFem: esFem, esPlural: esPlural, esArt: esArt, esAdj: esAdj, STRESSED_A: STRESSED_A,
     ADJ: ADJ, AIDX: AIDX, AP: AP, APT: APT, SER_ESTAR: SER_ESTAR, frAdjPl: frAdjPl, deAdjStem: deAdjStem,
     NAT: NAT, NATIDX: NATIDX, LANG: LANG, LANGIDX: LANGIDX, PLACE: PLACE, PIDX: PIDX,
-    NLIDX: NLIDX, ADV: ADV, ADVIDX: ADVIDX, TENER: TENER, TIDX: TIDX, WEATHER: WEATHER, WIDX: WIDX, FIXED: FIXED, FIDX: FIDX,
+    HOUDER: HOUDER, BIJ: BIJ, LIJF: LIJF, LIJF_V: LIJF_V, PIJN: PIJN, PIJN_ES: PIJN_ES, DUR: DUR, durIn: durIn, durUit: durUit, NLIDX: NLIDX, ADV: ADV, ADVIDX: ADVIDX, TENER: TENER, TIDX: TIDX, WEATHER: WEATHER, WIDX: WIDX, FIXED: FIXED, FIDX: FIDX,
     VERB: VERB, esForm: esForm, esGer: esGer, esPP: esPP, HABER: HABER, REFL_ES: REFL_ES, esIsRefl: esIsRefl, esBase: esBase,
     ESF: ESF, ESFF: ESFF, GERIDX: GERIDX, PPIDX: PPIDX, INFIDX: INFIDX,
     enS3: enS3, enPast: enPast, enPPf: enPPf, enIng: enIng,
