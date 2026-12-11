@@ -1131,3 +1131,6 @@ ES_UI["Vandaag toont je dagdoel (10 oefeningen) en je reeks: het aantal dagen ac
 ES_UI["Herhalen: zeg de zin eerst hardop, tik dan op Toon het antwoord en kies Wist ik of Nog niet."] = "Repasar: di primero la frase en voz alta, luego toca Ver la respuesta y elige Lo sabía o Todavía no.";
 ES_UI["Op reis: kies je vertrekdatum en tik op Maak mijn reisplan. Tik op een situatie om hem te oefenen; dan krijgt hij een vinkje."] = "De viaje: elige tu fecha de salida y toca Crear mi plan de viaje. Toca una situación para practicarla; entonces se marca con una ✓.";
 ES_UI["Klaar voor offline: alles in één keer downloaden"] = "Listo para usar sin conexión: descargarlo todo de una vez";
+// 5.0.1: andere taal kiezen via Alle talen; balk blijft staan
+ES_UI["Andere taal leren: tik bij Info op 🌍 Alle talen. Op de hoofdpagina tik je op het logo van de taal die je wilt spreken; je eigen taal gaat mee. Elke taal is een eigen app met een eigen voortgang."] = "Aprender otro idioma: en Info, toca 🌍 Todos los idiomas. En la página principal, toca el logotipo del idioma que quieres hablar; tu propio idioma se mantiene. Cada idioma es una app aparte, con su propio progreso.";
+ES_UI["De onderste balk met de drie delen blijft altijd in beeld."] = "La barra de abajo con las tres partes siempre está visible.";
