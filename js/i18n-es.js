@@ -1098,7 +1098,7 @@ ES_UI["Deze zin kent de app nog niet. Kies een voorbeeld, of zet in de volgende 
 ES_UI["Sla over"] = "Omitir este paso";
 ES_UI["Zet de app op je beginscherm"] = "Pon la app en tu pantalla de inicio";
 ES_UI["Tik in Safari op Deel en kies 'Zet op beginscherm'."] = "En Safari, toca Compartir y elige «Añadir a pantalla de inicio».";
-ES_UI["Doe dit eerst. De app op het beginscherm heeft een eigen opslag: wat je hier in Safari downloadt, moet je daar opnieuw downloaden. De downloads voor offline gebruik doe je daarom straks in de app zelf."] = "Hazlo primero. La app de la pantalla de inicio tiene su propio almacenamiento: lo que descargues aquí en Safari tendrías que descargarlo otra vez allí. Por eso, las descargas para usarla sin conexión las harás luego en la propia app.";
+ES_UI["Doe dit eerst. De app op het beginscherm heeft een eigen opslag: wat je hier in de browser downloadt, moet je daar opnieuw downloaden. De downloads voor offline gebruik doe je daarom straks in de app zelf."] = "Hazlo primero. La app de la pantalla de inicio tiene su propio almacenamiento: lo que descargues aquí en el navegador tendrías que descargarlo otra vez allí. Por eso, las descargas para usarla sin conexión las harás luego en la propia app.";
 ES_UI["Klaar voor offline"] = "Listo para usar sin conexión";
 ES_UI["Download alles in één keer, dan werkt de app ook zonder internet: op reis, in het vliegtuig of in de bergen."] = "Descárgalo todo de una vez y la app funcionará también sin internet: de viaje, en el avión o en la montaña.";
 ES_UI["Later (bij Instellingen)"] = "Más tarde (en Ajustes)";
