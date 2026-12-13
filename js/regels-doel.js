@@ -67,7 +67,12 @@ var REGELS_DOEL = {
                 "Dans une question fermée, le verbe vient en premier. Dans une question avec un mot interrogatif (wo, wer, was), le mot interrogatif vient en premier et le verbe en deuxième position."),
       voorbeelden: [["Wohnst du in Berlin?", m("Woon jij in Berlijn?", "Do you live in Berlin?", "Wohnst du in Berlin?", "Habites-tu à Berlin ?")],
                     ["Wo wohnst du?", m("Waar woon jij?", "Where do you live?", "Wo wohnst du?", "Où habites-tu ?")]],
-      test: { vraag: m("Welke vraag klopt?", "Which question is correct?", "Welche Frage ist richtig?", "Quelle question est correcte ?"), opties: ["Wo du wohnst?", "Wo wohnst du?"], juist: 1 } }
+      test: { vraag: m("Welke vraag klopt?", "Which question is correct?", "Welche Frage ist richtig?", "Quelle question est correcte ?"), opties: ["Wo du wohnst?", "Wo wohnst du?"], juist: 1 } },
+    { titel: m("9. Schrijven: wat je niet hoort", "9. Writing: what you don't hear", "9. Schreiben: was man nicht hört", "9. L'écrit : ce qu'on n'entend pas"),
+      uitleg: m("Zelfstandige naamwoorden schrijf je met een hoofdletter: der Tisch, ein Kaffee, mit dem Zug. Dat hoor je niet. In een gesprek maakt het niet uit, in een bericht of mail wel.", "Nouns are written with a capital letter: der Tisch, ein Kaffee, mit dem Zug. You can't hear it. In a conversation it doesn't matter, in a message or email it does.", "Nomen schreibt man groß: der Tisch, ein Kaffee, mit dem Zug. Das hört man nicht. Im Gespräch ist es egal, in einer Nachricht oder Mail nicht.", "Les noms s'écrivent avec une majuscule : der Tisch, ein Kaffee, mit dem Zug. Cela ne s'entend pas. À l'oral, peu importe ; dans un message ou un e-mail, si."),
+      voorbeelden: [["Ich trinke einen Kaffee.", m("Ik drink een koffie.", "I'm having a coffee.", "Ich trinke einen Kaffee.", "Je bois un café.")],
+                    ["Wir fahren mit dem Zug.", m("We gaan met de trein.", "We're going by train.", "Wir fahren mit dem Zug.", "Nous prenons le train.")]],
+      test: { vraag: m("Welke schrijfwijze is goed?", "Which spelling is correct?", "Welche Schreibweise ist richtig?", "Quelle écriture est correcte ?"), opties: ["Ich habe einen hund.", "Ich habe einen Hund."], juist: 1 } }
   ],
   en: [
     { titel: m("1. Tegenwoordige tijd: -s bij he, she, it", "1. Present simple: -s with he, she, it", "1. Present simple: -s bei he, she, it", "1. Présent simple : -s avec he, she, it"),
@@ -135,7 +140,12 @@ var REGELS_DOEL = {
                 "Pour une action terminée dans le passé, utilise le prétérit. Les verbes réguliers prennent -ed ; les irréguliers ont une forme propre, comme went (aller)."),
       voorbeelden: [["I worked yesterday.", m("Ik heb gisteren gewerkt.", "I worked yesterday.", "Ich habe gestern gearbeitet.", "J'ai travaillé hier.")],
                     ["I went home.", m("Ik ging naar huis.", "I went home.", "Ich ging nach Hause.", "Je suis rentré à la maison.")]],
-      test: { vraag: m("Gisteren ___ ik naar de bioscoop. (gaan)", "Yesterday I ___ to the cinema. (go)", "Gestern ___ ich ins Kino. (gehen)", "Hier, je ___ au cinéma. (aller)"), opties: ["went", "gone"], juist: 0 } }
+      test: { vraag: m("Gisteren ___ ik naar de bioscoop. (gaan)", "Yesterday I ___ to the cinema. (go)", "Gestern ___ ich ins Kino. (gehen)", "Hier, je ___ au cinéma. (aller)"), opties: ["went", "gone"], juist: 0 } },
+    { titel: m("9. Schrijven: wat je niet hoort", "9. Writing: what you don't hear", "9. Schreiben: was man nicht hört", "9. L'écrit : ce qu'on n'entend pas"),
+      uitleg: m("Sommige woorden klinken hetzelfde maar schrijf je anders: it's (it is) en its (zijn, haar), they're (they are), their (hun) en there (daar). Ook de 's bij bezit hoor je nauwelijks: my friend's car. In een gesprek maakt het niet uit, in een bericht wel.", "Some words sound the same but are written differently: it's (it is) and its, they're (they are), their and there. You also barely hear the possessive 's: my friend's car. In a conversation it doesn't matter, in a message it does.", "Manche Wörter klingen gleich, werden aber anders geschrieben: it's (it is) und its (sein, ihr), they're (they are), their (ihr) und there (dort). Auch das 's beim Besitz hört man kaum: my friend's car. Im Gespräch ist es egal, in einer Nachricht nicht.", "Certains mots se prononcent pareil mais s'écrivent différemment : it's (it is) et its (son, sa), they're (they are), their (leur) et there (là). On entend aussi à peine le 's de possession : my friend's car. À l'oral, peu importe ; à l'écrit, si."),
+      voorbeelden: [["It's late.", m("Het is laat.", "It's late.", "Es ist spät.", "Il est tard.")],
+                    ["The dog wants its ball.", m("De hond wil zijn bal.", "The dog wants its ball.", "Der Hund will seinen Ball.", "Le chien veut sa balle.")]],
+      test: { vraag: m("Hoe schrijf je het is laat?", "How do you write it is late?", "Wie schreibt man es ist spät?", "Comment écrit-on il est tard ?"), opties: ["Its late.", "It's late."], juist: 1 } }
   ],
   fr: [
     { titel: m("1. Het geslacht: le, la, un, une", "1. Gender: le, la, un, une", "1. Das Geschlecht: le, la, un, une", "1. Le genre : le, la, un, une"),
@@ -201,7 +211,12 @@ var REGELS_DOEL = {
                 "L'adjectif se place en général après le nom : une voiture rouge. Quelques adjectifs courts et fréquents se placent avant, comme petit, grand et bon."),
       voorbeelden: [["une voiture rouge", m("een rode auto", "a red car", "ein rotes Auto", "une voiture rouge")],
                     ["un petit chat", m("een klein katje", "a small cat", "eine kleine Katze", "un petit chat")]],
-      test: { vraag: m("Welke zin is goed? (een rode auto)", "Which phrase is correct? (a red car)", "Welcher Ausdruck ist richtig? (ein rotes Auto)", "Quelle expression est correcte ? (une voiture rouge)"), opties: ["une rouge voiture", "une voiture rouge"], juist: 1 } }
+      test: { vraag: m("Welke zin is goed? (een rode auto)", "Which phrase is correct? (a red car)", "Welcher Ausdruck ist richtig? (ein rotes Auto)", "Quelle expression est correcte ? (une voiture rouge)"), opties: ["une rouge voiture", "une voiture rouge"], juist: 1 } },
+    { titel: m("9. Schrijven: wat je niet hoort", "9. Writing: what you don't hear", "9. Schreiben: was man nicht hört", "9. L'écrit : ce qu'on n'entend pas"),
+      uitleg: m("In het Frans hoor je veel letters niet: de meervouds-s (les cafés klinkt als le café, alleen het lidwoord verschilt) en de accenten (très, à, où, café). In een gesprek maakt het niet uit, in een bericht wel.", "In French many letters are silent: the plural -s (les cafés sounds like le café, only the article differs) and the accents (très, à, où, café). In a conversation it doesn't matter, in a message it does.", "Im Französischen hört man viele Buchstaben nicht: das Plural-s (les cafés klingt wie le café, nur der Artikel ist anders) und die Akzente (très, à, où, café). Im Gespräch ist es egal, in einer Nachricht nicht.", "En français, beaucoup de lettres ne s'entendent pas : le s du pluriel (les cafés se prononce comme le café, seul l'article change) et les accents (très, à, où, café). À l'oral, peu importe ; à l'écrit, si."),
+      voorbeelden: [["les cafés", m("de cafés", "the cafés", "die Cafés", "les cafés")],
+                    ["C'est très bon.", m("Het is heel lekker.", "It's very good.", "Es ist sehr gut.", "C'est très bon.")]],
+      test: { vraag: m("Welke schrijfwijze is goed?", "Which spelling is correct?", "Welche Schreibweise ist richtig?", "Quelle écriture est correcte ?"), opties: ["les chat", "les chats"], juist: 1 } }
   ],
   nl: [
     { titel: m("1. Het lidwoord: de of het", "1. The article: de or het", "1. Der Artikel: de oder het", "1. L'article : de ou het"),
@@ -267,6 +282,11 @@ var REGELS_DOEL = {
                 "Dans une question, le verbe vient en premier : Woon je hier ? Avec un mot interrogatif (waar, wie, wat), le mot interrogatif vient en premier et le verbe en deuxième position : Waar woon je ?"),
       voorbeelden: [["Woon je hier?", m("Woon je hier?", "Do you live here?", "Wohnst du hier?", "Habites-tu ici ?")],
                     ["Waar woon je?", m("Waar woon je?", "Where do you live?", "Wo wohnst du?", "Où habites-tu ?")]],
-      test: { vraag: m("Welke vraag klopt?", "Which question is correct?", "Welche Frage ist richtig?", "Quelle question est correcte ?"), opties: ["Hier je woont?", "Woon je hier?"], juist: 1 } }
+      test: { vraag: m("Welke vraag klopt?", "Which question is correct?", "Welche Frage ist richtig?", "Quelle question est correcte ?"), opties: ["Hier je woont?", "Woon je hier?"], juist: 1 } },
+    { titel: m("9. Schrijven: wat je niet hoort", "9. Writing: what you don't hear", "9. Schreiben: was man nicht hört", "9. L'écrit : ce qu'on n'entend pas"),
+      uitleg: m("d of t: het verschil hoor je niet. Ik vind, jij vindt, hij vindt. Bij het voltooid deelwoord: gewerkt, gebeld. In een gesprek maakt het niet uit, in een bericht wel.", "d or t: you can't hear the difference. Ik vind, jij vindt, hij vindt. In the past participle: gewerkt, gebeld. In a conversation it doesn't matter, in a message it does.", "d oder t: den Unterschied hört man nicht. Ik vind, jij vindt, hij vindt. Beim Partizip: gewerkt, gebeld. Im Gespräch ist es egal, in einer Nachricht nicht.", "d ou t : on n'entend pas la différence. Ik vind, jij vindt, hij vindt. Au participe passé : gewerkt, gebeld. À l'oral, peu importe ; à l'écrit, si."),
+      voorbeelden: [["Hij vindt het leuk.", m("Hij vindt het leuk.", "He likes it.", "Er findet es schön.", "Il aime ça.")],
+                    ["Ik heb gebeld.", m("Ik heb gebeld.", "I called.", "Ich habe angerufen.", "J'ai appelé.")]],
+      test: { vraag: m("Welke schrijfwijze is goed?", "Which spelling is correct?", "Welche Schreibweise ist richtig?", "Quelle écriture est correcte ?"), opties: ["Hij vind het leuk.", "Hij vindt het leuk."], juist: 1 } }
   ]
 };
