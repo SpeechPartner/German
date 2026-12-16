@@ -1229,3 +1229,17 @@ ES_UI["Bij elk antwoord staat 🔊: zo hoor je hoe het klinkt. Met 🎤 Zeg je a
 ES_UI["In wat de ander zegt staan de woorden van dit gesprek onderstreept: tik erop voor de vertaling. Woorden die je in het verbindspel nog niet kende, komen terug bij Herhalen (Oefenen > Vandaag). Verbind je alles foutloos, dan tellen de woordstappen bij Opdrachten als gedaan."] = "En lo que dice la otra persona, las palabras de esta conversación están subrayadas: tócalas para ver la traducción. Las palabras que no conocías en el juego de unir vuelven en Repasar (Practicar > Hoy). Si unes todo sin errores, los pasos de palabras en Ejercicios cuentan como hechos.";
 ES_UI["De stappen zijn verdeeld in vier delen: Woorden, Begrijpen en antwoorden, Fouten en Zinnen bouwen. Bovenaan kies je zelf met welk deel je begint. Bij elke stap en elk deel zie je ongeveer hoe lang het duurt."] = "Los pasos están divididos en cuatro partes: Palabras, Entender y responder, Errores y Construir frases. Arriba eliges con qué parte empiezas. En cada paso y cada parte ves más o menos cuánto dura.";
 ES_UI["Bij Instellingen tik je op Bekijk je meldingen: je ziet per melding wat, waar en wanneer, en je kunt er één verwijderen voordat je ze verstuurt."] = "En Ajustes toca Ver tus avisos: ves de cada aviso qué, dónde y cuándo, y puedes borrar uno antes de enviarlos.";
+// 5.6: vlaggetje op elke vertaalkaart
+ES_UI["Op elke kaart met een vertaling staat rechtsboven een vlaggetje ⚑. Tik erop om die vertaling te melden. Staan er meer zinnen op de kaart (Of: …), kies dan eerst welke. Daarna kies je wat er niet klopt (de betekenis, jij of u, klinkt onnatuurlijk, grammatica of iets anders), waar de fout zit (in de zin of in de vertaling) en schrijf je als je wilt hoe het wel moet. Een gemelde vertaling krijgt een rood vlaggetje."] = "Cada tarjeta con una traducción tiene arriba a la derecha una banderita ⚑. Tócala para avisar de esa traducción. Si en la tarjeta hay más frases (O: …), elige primero cuál. Luego eliges qué está mal (el significado, tú o usted, suena poco natural, la gramática u otra cosa), dónde está el error (en la frase o en la traducción) y, si quieres, escribes cómo debería ser. Una traducción avisada tiene una banderita roja.";
+ES_UI["Meld een foute vertaling"] = "Avisar de una traducción incorrecta";
+ES_UI["Foute vertaling melden"] = "Avisar de una traducción incorrecta";
+ES_UI["Welke zin wil je melden?"] = "¿De qué frase quieres avisar?";
+ES_UI["De betekenis klopt niet"] = "El significado no es correcto";
+ES_UI["Klinkt onnatuurlijk"] = "No suena natural";
+ES_UI["Waar zit de fout?"] = "¿Dónde está el error?";
+ES_UI["In de zin"] = "En la frase";
+ES_UI["In de vertaling"] = "En la traducción";
+ES_UI["Weet ik niet"] = "No lo sé";
+ES_UI["Hoe moet het wel? (als je het weet)"] = "¿Cómo debería ser? (si lo sabes)";
+ES_UI["Fout in"] = "Error en";
+ES_UI["Klaar"] = ES_UI["Klaar"] || "Listo";
