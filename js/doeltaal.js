@@ -46,8 +46,8 @@ var DOELTAAL = (function () {
   }
   // Teksten die in de apps voor andere talen anders luiden (sleutel: de oorspronkelijke Nederlandse tekst): [nl, en, de, fr]
   var OVERRIDE = {
-    "Mijn geslacht: man (Estoy cansado) of vrouw (Estoy cansada). Zo krijgen zinnen over jezelf de juiste Spaanse vorm.":
-      ["Mijn geslacht: man of vrouw. Zo krijgen zinnen over jezelf de juiste vorm.", "My gender: male or female. This gives sentences about yourself the right form.", "Mein Geschlecht: männlich oder weiblich. So bekommen Sätze über dich die richtige Form.", "Mon genre : masculin ou féminin. Ainsi, les phrases sur toi ont la bonne forme."],
+    "Mijn geslacht: man (Estoy cansado) of vrouw (Estoy cansada). Zo krijgen zinnen over jezelf de juiste Spaanse vorm, bij het vertalen en in de vaste zinnen.":
+      ["Mijn geslacht: man of vrouw. Zo krijgen zinnen over jezelf de juiste vorm, bij het vertalen en in de vaste zinnen.", "My gender: male or female. This gives sentences about yourself the right form, in translations and in the ready-made sentences.", "Mein Geschlecht: männlich oder weiblich. So bekommen Sätze über dich die richtige Form, beim Übersetzen und in den fertigen Sätzen.", "Mon genre : masculin ou féminin. Ainsi, les phrases sur toi ont la bonne forme, dans les traductions et dans les phrases toutes faites."],
     "Taal: via het logo of het tandwiel (Nederlands, Engels, Duits, Frans).":
       ["Taal: via het logo of het tandwiel.", "Language: via the logo or the gear icon.", "Sprache: über das Logo oder das Zahnrad.", "Langue : via le logo ou la roue crantée."],
     "Na het opnemen vergelijkt de app de klanken met het voorbeeld. Je ziet per woord ✓ of ✗, welke klank afweek (bijvoorbeeld een enkele r waar een getrilde rr hoort) en een tip.":
