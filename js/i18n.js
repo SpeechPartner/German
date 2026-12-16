@@ -33,7 +33,7 @@ var UI = {
   "Begrepen, verder →": m("Begrepen, verder →", "Got it, next →", "Verstanden, weiter →", "Compris, suivant →"),
   "Nog eens": m("Nog eens", "Once more", "Noch einmal", "Encore une fois"),
   "Het goede antwoord:": m("Het goede antwoord:", "The right answer:", "Die richtige Antwort:", "La bonne réponse :"),
-  "Klaar met dit onderwerp! Oefen het nu in een echt gesprek bij Gesprek > Oefenen.": m("Klaar met dit onderwerp! Oefen het nu in een echt gesprek bij Gesprek > Oefenen.", "You've finished this topic! Now practise it in a real conversation under Talk > Practise.", "Dieses Thema ist geschafft! Übe es jetzt in einem echten Gespräch unter Gespräch > Üben.", "Ce thème est terminé ! Entraîne-toi maintenant dans une vraie conversation dans Conversation > S'entraîner."),
+  "Klaar met dit onderwerp! Oefen het nu in een echt gesprek: de stap Oefengesprek.": m("Klaar met dit onderwerp! Oefen het nu in een echt gesprek: de stap Oefengesprek.", "You've finished this topic! Now practise it in a real conversation: the Practice conversation step.", "Dieses Thema ist geschafft! Übe es jetzt in einem echten Gespräch: im Schritt Übungsgespräch.", "Ce thème est terminé ! Entraîne-toi maintenant dans une vraie conversation : l'étape Conversation d'entraînement."),
   "Volgend onderwerp": m("Volgend onderwerp", "Next topic", "Nächstes Thema", "Thème suivant"),
   "Formeel gesprek: antwoord beleefd, net als de ander.": m("Formeel gesprek: antwoord beleefd, net als de ander.", "Formal conversation: answer politely, just like the other person.", "Förmliches Gespräch: Antworte höflich, genau wie die andere Person.", "Conversation formelle : réponds poliment, comme l'autre."),
   "Informeel gesprek: jullie spreken elkaar vrij aan.": m("Informeel gesprek: jullie spreken elkaar vrij aan.", "Informal conversation: you talk to each other casually.", "Lockeres Gespräch: Ihr sprecht euch locker an.", "Conversation informelle : vous vous parlez librement."),
@@ -55,7 +55,7 @@ var UI = {
   "Zeker? Tik om te resetten": m("Zeker? Tik om te resetten", "Sure? Tap to reset", "Sicher? Tippe zum Zurücksetzen", "Sûr ? Touche pour réinitialiser"),
   "Reset": m("Reset", "Reset", "Zurücksetzen", "Réinitialiser"),
   "Kies een gesprek. Je gesprekspartner stuurt de eerste zin; jij kiest hoe je reageert.": m("Kies een gesprek. Je gesprekspartner stuurt de eerste zin; jij kiest hoe je reageert.", "Choose a conversation. Your partner sends the first line; you choose how to reply.", "Wähle ein Gespräch. Dein Gegenüber schreibt den ersten Satz; du wählst, wie du antwortest.", "Choisis une conversation. Ton interlocuteur envoie la première phrase ; tu choisis ta réponse."),
-  "Je voortgang per gesprek zie je bij Leren > Voortgang.": m("Je voortgang per gesprek zie je bij Leren > Voortgang.", "You can see your progress per conversation under Learn > Progress.", "Deinen Fortschritt pro Gespräch siehst du unter Lernen > Fortschritt.", "Ta progression par conversation se trouve dans Apprendre > Progression."),
+  "Je voortgang per gesprek zie je bij Vandaag > Voortgang.": m("Je voortgang per gesprek zie je bij Vandaag > Voortgang.", "You can see your progress per conversation under Today > Progress.", "Deinen Fortschritt pro Gespräch siehst du unter Heute > Fortschritt.", "Ta progression par conversation se trouve dans Aujourd'hui > Progression."),
   "Voltooid": m("Voltooid", "Completed", "Abgeschlossen", "Terminé"),
   "Nieuw": m("Nieuw", "New", "Neu", "Nouveau"),
   "Oefengesprekken": m("Oefengesprekken", "Practice conversations", "Übungsgespräche", "Conversations d'entraînement"),
@@ -443,3 +443,7 @@ var LBL = {
   bezorgd: m("Bezorgd", "Concerned", "Besorgt", "Inquiet"),
   jaloers: m("Jaloers", "Jealous", "Neidisch", "Envieux")
 };
+UI["Bewaren"] = m("Bewaren", "Save", "Speichern", "Enregistrer");
+UI["Tikgebaren: tik op de zijkant voor de vorige of volgende pagina, op de banner voor een ander thema, op een leeg stuk om de knoppen te verbergen"] = m("Tikgebaren: tik op de zijkant voor de vorige of volgende pagina, op de banner voor een ander thema, op een leeg stuk om de knoppen te verbergen", "Tap gestures: tap the edge for the previous or next page, the banner for another theme, an empty spot to hide the buttons", "Tippgesten: Tippe auf den Rand für die vorige oder nächste Seite, auf das Banner für ein anderes Thema, auf eine leere Stelle, um die Knöpfe auszublenden", "Gestes : touche le bord pour la page précédente ou suivante, la bannière pour un autre thème, un espace vide pour cacher les boutons");
+UI["Wat je zelf instelt. Uitleg en webshop staan bij i."] = m("Wat je zelf instelt. Uitleg en webshop staan bij i.", "What you set yourself. Help and the shop are under i.", "Was du selbst einstellst. Erklärungen und Webshop findest du unter i.", "Ce que tu règles toi-même. L'aide et la boutique sont dans i.");
+UI["Laat de ander iets in het Spaans zeggen"] = m("Laat de ander iets in het Spaans zeggen", "Let the other person say something in Spanish", "Lass die andere Person etwas auf Spanisch sagen", "Laisse l'autre personne dire quelque chose en espagnol");
