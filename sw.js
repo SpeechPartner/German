@@ -1,6 +1,6 @@
 // Service worker: maakt de app offline bruikbaar.
 // BELANGRIJK: verhoog CACHE_VERSION bij elke nieuwe versie, anders blijft de oude versie op het toestel.
-const CACHE_VERSION = "speechpartner-de-v6.0.1";
+const CACHE_VERSION = "speechpartner-de-v6.1";
 const ASSETS = [
   "./",
   "./index.html",
@@ -70,6 +70,7 @@ const ASSETS = [
   "./js/dubbelzinnig.js",
   "./js/berg.js",
   "./js/zelf.js",
+  "./js/ocr.js",
   "./js/app.js",
   "./js/whisper-worker.js",
   "./manifest.webmanifest",
@@ -104,6 +105,7 @@ self.addEventListener("fetch", (event) => {
   if (new URL(event.request.url).origin !== self.location.origin) return;
   // Motor en modellen van de automatische vertaling (map vertaaltest/ van de Spanish-repo) staan in hun eigen cache
   // (sp-vertaaltest-v1), die alle apps delen: niet nog eens in de cache van deze app
+  if (new URL(event.request.url).pathname.indexOf("/Spanish/ocr/") >= 0) { event.respondWith(caches.match(event.request).then((c) => c || fetch(event.request))); return; }
   if (new URL(event.request.url).pathname.indexOf("/vertaaltest/") >= 0) { event.respondWith(caches.match(event.request).then((c) => c || fetch(event.request))); return; }
   event.respondWith(
     caches.match(event.request).then((cached) => {
