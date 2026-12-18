@@ -1,6 +1,6 @@
 // Service worker: maakt de app offline bruikbaar.
 // BELANGRIJK: verhoog CACHE_VERSION bij elke nieuwe versie, anders blijft de oude versie op het toestel.
-const CACHE_VERSION = "speechpartner-de-v6.3";
+const CACHE_VERSION = "speechpartner-de-v6.4";
 const ASSETS = [
   "./",
   "./index.html",
@@ -59,6 +59,7 @@ const ASSETS = [
   "./js/zin-herstel.js",
   "./js/zinnen.js",
   "./js/oefenen.js",
+  "./js/gesprek-onderwerpen.js",
   "./js/woorden-vooraf.js",
   "./js/woord-herstel.js",
   "./js/woorden.js",
