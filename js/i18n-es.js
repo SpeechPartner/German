@@ -1379,3 +1379,6 @@ ES_UI["Stap 0, Eerst de basis: is een onderwerp nog te moeilijk, begin dan hier.
 
 // Taalgids: antwoorden in de tolkmodus
 ES_UI["In de tolkmodus stelt de app na een zin van de ander ook antwoorden voor (onder Praat verder), net als in de chat. Tik erop: de app zegt het antwoord in de taal van de ander."] = "En el modo intérprete, la app también propone respuestas después de una frase de la otra persona (en Sigue hablando), igual que en el chat. Tócala: la app dice la respuesta en el idioma de la otra persona.";
+
+// Zinsoort: leestekens
+ES_UI["Leestekens bij wat de microfoon hoort: de app leidt ze af uit de zin (een vraagwoord of werkwoord vooraan maakt een vraag), uit bekende zinnen en uit het gesprek. Op de iPhone en Android luistert de app ook naar de toon: stijgt je stem aan het eind, dan wordt het een vraag (ook in het Spaans: ¿Tienes un perro?)."] = "Signos de puntuación en lo que oye el micrófono: la app los deduce de la frase (una palabra interrogativa o un verbo al principio hacen una pregunta), de frases conocidas y de la conversación. En el iPhone y en Android, la app también escucha el tono: si tu voz sube al final, se convierte en pregunta (también en español: ¿Tienes un perro?).";
