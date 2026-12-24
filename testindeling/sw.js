@@ -1,6 +1,6 @@
 // Service worker: maakt de app offline bruikbaar.
 // BELANGRIJK: verhoog CACHE_VERSION bij elke nieuwe versie, anders blijft de oude versie op het toestel.
-const CACHE_VERSION = "sp-testindeling-spde-v1";
+const CACHE_VERSION = "sp-testindeling-spde-v2";
 const ASSETS = [
   "./",
   "./index.html",
@@ -71,6 +71,7 @@ const ASSETS = [
   "./js/lp-basis.js",
   "./js/startblok.js",
   "./js/regels-extra.js",
+  "./js/kern.js",
   "./js/woorden-vooraf.js",
   "./js/woord-herstel.js",
   "./js/woorden.js",
