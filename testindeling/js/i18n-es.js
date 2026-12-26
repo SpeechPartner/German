@@ -1792,3 +1792,8 @@ ES_UI["Let op: deze vertaling klopt misschien niet."] = "Atención: esta traducc
 ES_UI["Vul eerst de open plek (…) in."] = "Rellena primero el hueco (…).";
 ES_UI["Let op: misschien bedoelt de ander jou, en niet hij of zij."] = "Atención: quizás la otra persona habla de ti, no de él o ella.";
 ES_UI["Een vertaalmodel op je telefoon kan dit vaak wel. Daarna werkt het ook zonder internet."] = "Un modelo de traducción en tu teléfono a menudo sí puede. Después también funciona sin internet.";
+// ES_UI12: ronde 10 (26-12-2026)
+ES_UI["Bij Praten > Zinnen kies je Per werkwoord. Je kiest uit 50 werkwoorden die je vaak nodig hebt."] = "En Hablar > Frases, elige Por verbo. Eliges entre 50 verbos que necesitas a menudo.";
+ES_UI["Werkwoorden die je zelf vaak zegt of vertaalt, komen bovenaan bij Jouw werkwoorden. De app telt dit alleen op je telefoon en bewaart alleen aantallen, geen zinnen."] = "Los verbos que dices o traduces a menudo aparecen arriba, en Tus verbos. La aplicación solo lo cuenta en tu teléfono y solo guarda números, no frases.";
+ES_UI["Jouw werkwoorden"] = "Tus verbos";
+ES_UI["Meest gebruikt"] = "Más usados";
