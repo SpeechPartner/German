@@ -1797,3 +1797,5 @@ ES_UI["Bij Praten > Zinnen kies je Per werkwoord. Je kiest uit 50 werkwoorden di
 ES_UI["Werkwoorden die je zelf vaak zegt of vertaalt, komen bovenaan bij Jouw werkwoorden. De app telt dit alleen op je telefoon en bewaart alleen aantallen, geen zinnen."] = "Los verbos que dices o traduces a menudo aparecen arriba, en Tus verbos. La aplicación solo lo cuenta en tu teléfono y solo guarda números, no frases.";
 ES_UI["Jouw werkwoorden"] = "Tus verbos";
 ES_UI["Meest gebruikt"] = "Más usados";
+// ES_UI13: ronde 11 (26-12-2026)
+ES_UI["Zegt de ander in Gesprek een zin uit Per werkwoord, dan stelt de app een passende reactie voor. Staat er een open plek (…), vul die dan eerst zelf in."] = "Si en Conversación la otra persona dice una frase de Por verbo, la aplicación propone una respuesta adecuada. Si hay un hueco (…), rellénalo primero.";
