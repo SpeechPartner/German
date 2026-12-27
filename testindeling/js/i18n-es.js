@@ -1799,3 +1799,14 @@ ES_UI["Jouw werkwoorden"] = "Tus verbos";
 ES_UI["Meest gebruikt"] = "Más usados";
 // ES_UI13: ronde 11 (26-12-2026)
 ES_UI["Zegt de ander in Gesprek een zin uit Per werkwoord, dan stelt de app een passende reactie voor. Staat er een open plek (…), vul die dan eerst zelf in."] = "Si en Conversación la otra persona dice una frase de Por verbo, la aplicación propone una respuesta adecuada. Si hay un hueco (…), rellénalo primero.";
+// ES_UI14: ronde 12 (27-12-2026)
+ES_UI["Minder geheugen gebruiken: geen 3D-papegaai, de gewone stem en steeds één zwaar onderdeel tegelijk. Kies dit als de app bij het inspreken opnieuw start."] = "Usar menos memoria: sin loro 3D, con la voz normal y solo una parte pesada a la vez. Elige esto si la aplicación se reinicia mientras hablas.";
+ES_UI["Start de app op de iPhone opnieuw tijdens het inspreken, dan is meestal het werkgeheugen vol. De app gaat dan vanzelf over op Minder geheugen gebruiken. Je vindt dit bij Instellingen > Geluid en stem."] = "Si la aplicación se reinicia en el iPhone mientras hablas, normalmente la memoria está llena. Entonces cambia sola a Usar menos memoria. Lo encuentras en Ajustes > Sonido y voz.";
+ES_UI["Het spraakmodel is niet op je telefoon bewaard. Waarschijnlijk is de opslag vol. Maak ruimte vrij, anders downloadt de app het elke keer opnieuw."] = "El modelo de voz no se ha guardado en tu teléfono. Probablemente el almacenamiento está lleno. Libera espacio; si no, la aplicación lo descarga cada vez.";
+ES_UI["Je iPhone heeft de app opnieuw gestart"] = "Tu iPhone ha reiniciado la aplicación";
+ES_UI["Waarschijnlijk was het werkgeheugen vol. Je gesprek staat er nog, maar je laatste opname niet."] = "Probablemente la memoria estaba llena. Tu conversación sigue aquí, pero tu última grabación no.";
+ES_UI["Waarschijnlijk was het werkgeheugen vol. Je laatste opname is niet bewaard."] = "Probablemente la memoria estaba llena. Tu última grabación no se ha guardado.";
+ES_UI["Sluit andere apps en probeer het nog eens. Gebeurt het weer, kopieer dan het foutrapport en stuur het op."] = "Cierra otras aplicaciones e inténtalo otra vez. Si vuelve a pasar, copia el informe de error y envíalo.";
+ES_UI["De app gebruikt vanaf nu minder geheugen. Probeer het nog eens. Je kunt dit wijzigen bij Instellingen > Geluid en stem."] = "A partir de ahora la aplicación usa menos memoria. Inténtalo otra vez. Puedes cambiarlo en Ajustes > Sonido y voz.";
+ES_UI["Kies het kleine spraakmodel (40 MB)"] = "Elegir el modelo de voz pequeño (40 MB)";
+ES_UI["Sluit de app en open hem opnieuw. Dan geldt het helemaal."] = "Cierra la aplicación y ábrela de nuevo. Entonces se aplica del todo.";
