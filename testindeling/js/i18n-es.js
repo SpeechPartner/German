@@ -1818,3 +1818,5 @@ ES_UI["Opnieuw inspreken"] = "Grabar otra vez";
 ES_UI["Spraakmodel"] = "Modelo de voz";
 ES_UI["Snel, ongeveer 40 MB"] = "Rápido, unos 40 MB";
 ES_UI["Nauwkeuriger, ongeveer 80 MB. Langzamer en vraagt meer geheugen."] = "Más preciso, unos 80 MB. Más lento y necesita más memoria.";
+// ES_UI16: ronde 14 (28-12-2026)
+ES_UI["Inspreken op de iPhone: je kunt meteen praten zodra de opname loopt, ook als het spraakmodel nog laadt. De app bewaart je opname en verwerkt hem daarna. In een gesprek zet de app het spraakmodel na elke vertaling alvast klaar. Alleen de eerste keer moet het model eerst helemaal geladen zijn."] = "Hablar en el iPhone: puedes hablar en cuanto empieza la grabación, aunque el modelo de voz todavía se esté cargando. La aplicación guarda tu grabación y la procesa después. En una conversación, la aplicación vuelve a preparar el modelo de voz después de cada traducción. Solo la primera vez hay que cargar antes el modelo completo.";
