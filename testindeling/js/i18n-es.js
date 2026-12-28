@@ -1800,7 +1800,7 @@ ES_UI["Meest gebruikt"] = "Más usados";
 // ES_UI13: ronde 11 (26-12-2026)
 ES_UI["Zegt de ander in Gesprek een zin uit Per werkwoord, dan stelt de app een passende reactie voor. Staat er een open plek (…), vul die dan eerst zelf in."] = "Si en Conversación la otra persona dice una frase de Por verbo, la aplicación propone una respuesta adecuada. Si hay un hueco (…), rellénalo primero.";
 // ES_UI14: ronde 12 (27-12-2026)
-ES_UI["Minder geheugen gebruiken: geen 3D-papegaai, de gewone stem en steeds één zwaar onderdeel tegelijk. Kies dit als de app bij het inspreken opnieuw start."] = "Usar menos memoria: sin loro 3D, con la voz normal y solo una parte pesada a la vez. Elige esto si la aplicación se reinicia mientras hablas.";
+ES_UI["Minder geheugen gebruiken: geen 3D-papegaai, geen achtergrondplaatje, de gewone stem en steeds één zwaar onderdeel tegelijk. Kies dit als de app bij het inspreken opnieuw start."] = "Usar menos memoria: sin loro 3D, sin imagen de fondo, con la voz normal y solo una parte pesada a la vez. Elige esto si la aplicación se reinicia mientras hablas.";
 ES_UI["Start de app op de iPhone opnieuw tijdens het inspreken, dan is meestal het werkgeheugen vol. De app gaat dan vanzelf over op Minder geheugen gebruiken. Je vindt dit bij Instellingen > Geluid en stem."] = "Si la aplicación se reinicia en el iPhone mientras hablas, normalmente la memoria está llena. Entonces cambia sola a Usar menos memoria. Lo encuentras en Ajustes > Sonido y voz.";
 ES_UI["Het spraakmodel is niet op je telefoon bewaard. Waarschijnlijk is de opslag vol. Maak ruimte vrij, anders downloadt de app het elke keer opnieuw."] = "El modelo de voz no se ha guardado en tu teléfono. Probablemente el almacenamiento está lleno. Libera espacio; si no, la aplicación lo descarga cada vez.";
 ES_UI["Je iPhone heeft de app opnieuw gestart"] = "Tu iPhone ha reiniciado la aplicación";
@@ -1810,3 +1810,11 @@ ES_UI["Sluit andere apps en probeer het nog eens. Gebeurt het weer, kopieer dan 
 ES_UI["De app gebruikt vanaf nu minder geheugen. Probeer het nog eens. Je kunt dit wijzigen bij Instellingen > Geluid en stem."] = "A partir de ahora la aplicación usa menos memoria. Inténtalo otra vez. Puedes cambiarlo en Ajustes > Sonido y voz.";
 ES_UI["Kies het kleine spraakmodel (40 MB)"] = "Elegir el modelo de voz pequeño (40 MB)";
 ES_UI["Sluit de app en open hem opnieuw. Dan geldt het helemaal."] = "Cierra la aplicación y ábrela de nuevo. Entonces se aplica del todo.";
+// ES_UI15: ronde 13 (28-12-2026)
+ES_UI["Verstaan op de iPhone: spreekt de ander in Gesprek, dan vergelijkt de app de opname met zinnen die hij kent. Weet hij het zeker, dan staat die zin er meteen. Twijfelt hij, dan vraagt hij Bedoelde de ander…? en tik je de juiste zin aan. Dat gebeurt op je toestel en duurt een paar seconden langer. De app kan zich vergissen. Verstaat hij te weinig, kies dan onder het gesprek bij Spraakmodel wijzigen het nauwkeurigere model."] = "Comprensión en el iPhone: cuando la otra persona habla en Conversación, la aplicación compara la grabación con frases que conoce. Si está segura, la frase aparece enseguida. Si duda, pregunta ¿La otra persona quería decir…? y tocas la frase correcta. Ocurre en tu dispositivo y tarda unos segundos más. La aplicación puede equivocarse. Si entiende poco, elige el modelo más preciso en Cambiar el modelo de voz, debajo de la conversación.";
+ES_UI["Bedoelde de ander…?"] = "¿La otra persona quería decir…?";
+ES_UI["Nee, dit is gezegd:"] = "No, se ha dicho esto:";
+ES_UI["Opnieuw inspreken"] = "Grabar otra vez";
+ES_UI["Spraakmodel"] = "Modelo de voz";
+ES_UI["Snel, ongeveer 40 MB"] = "Rápido, unos 40 MB";
+ES_UI["Nauwkeuriger, ongeveer 80 MB. Langzamer en vraagt meer geheugen."] = "Más preciso, unos 80 MB. Más lento y necesita más memoria.";
