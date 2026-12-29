@@ -1881,3 +1881,11 @@ ES_UI["Wat je zegt als je de ander niet begrijpt, een woord mist of het je even 
 ES_UI["Kies wat er aan de hand is, bijvoorbeeld Ik begrijp het niet of Het wordt me te veel. Eronder staan zinnen die dan passen."] = "Elige qué te pasa, por ejemplo No lo entiendo o Es demasiado para mí. Debajo aparecen frases adecuadas.";
 ES_UI["Tik op een zin om hem groot te laten zien, of op 🔊 om hem te laten horen."] = "Toca una frase para mostrarla en grande o 🔊 para que suene.";
 ES_UI["Kies of je met een bekende of een onbekende praat. Bij een onbekende zijn de zinnen beleefd."] = "Elige si hablas con un conocido o con un desconocido. Con un desconocido, las frases son formales.";
+// ES_UI20: ronde 20 (29-12-2026)
+ES_UI["Nieuwe situatie"] = "Nueva situación";
+ES_UI["Een ander gesprek met de woorden die je net leerde. Lukt het ook hier?"] = "Otra conversación con las palabras que acabas de aprender. ¿También te sale aquí?";
+ES_UI["Dat ken je uit het eerste gesprek, maar hier past het niet."] = "Eso lo conoces de la primera conversación, pero aquí no encaja.";
+ES_UI["Deze woorden kende je al. Nu gebruikte je ze in een nieuwe situatie:"] = "Ya conocías estas palabras. Ahora las has usado en una situación nueva:";
+ES_UI["Het lukt je ook in een nieuwe situatie."] = "También te sale en una situación nueva.";
+ES_UI["Dezelfde woorden gebruikt in een nieuwe situatie"] = "Usé las mismas palabras en una situación nueva";
+ES_UI["Nieuwe situatie: na het oefengesprek van Station, Café en Betalen kun je dezelfde woorden gebruiken in een ander gesprek, bijvoorbeeld bij een vriendin thuis. Je kiest twee antwoorden en zegt er twee zelf. Met drie van de vier goed heb je het gehaald."] = "Nueva situación: después de la conversación de práctica de Estación, Café y Pagar, puedes usar las mismas palabras en otra conversación, por ejemplo en casa de una amiga. Eliges dos respuestas y dices dos tú mismo. Con tres de cuatro bien, la superas.";
