@@ -1863,3 +1863,21 @@ ES_UI["Bewaarde zinnen uit de app zelf komen terug bij Vandaag > Herhalen. Autom
 ES_UI["Herhalen: woorden en zinnen uit de onderwerpen die je bij Leren gehad hebt, op jouw niveau. Ze komen terug na 1, 2, 4, 8 en 16 dagen. Weet je het niet, dan komt het morgen weer."] = "Repasar: palabras y frases de los temas que has hecho en Aprender, a tu nivel. Vuelven después de 1, 2, 4, 8 y 16 días. Si no lo sabes, vuelve mañana.";
 ES_UI["Bij elke bewaarde zin hoor je de zin met het luidsprekertje en schrijf je met 📝 Notitie iets erbij. Daaronder zet je eigen woorden met je eigen vertaling. Bewaarde zinnen uit de app zelf komen terug bij Vandaag > Herhalen; automatisch vertaalde zinnen niet, want die kunnen fout zijn."] = "En cada frase guardada puedes oírla con el altavoz y añadir algo con 📝 Nota. Debajo pones tus propias palabras con tu traducción. Las frases guardadas de la propia aplicación vuelven en Hoy > Repasar; las traducidas automáticamente no, porque pueden ser incorrectas.";
 ES_UI["Herhalen: elke dag hoogstens tien woorden en zinnen uit de onderwerpen die je bij Leren gehad hebt. Heb je nog weinig gedaan, dan krijg je nieuwe woorden op jouw niveau. Zeg het eerst hardop, tik op Toon het antwoord en kies Wist ik of Nog niet."] = "Repasar: cada día, como mucho diez palabras y frases de los temas que has hecho en Aprender. Si aún has practicado poco, recibes palabras nuevas de tu nivel. Dilo primero en voz alta, toca Ver la respuesta y elige Lo sabía o Todavía no.";
+// ES_UI19: ronde 19 (29-12-2026)
+ES_UI["Ik begrijp het niet"] = "No lo entiendo";
+ES_UI["Ik weet het woord niet"] = "Me falta la palabra";
+ES_UI["Ik heb even tijd nodig"] = "Necesito un momento";
+ES_UI["Zo bedoel ik het niet"] = "No quiero decir eso";
+ES_UI["Het wordt me te veel"] = "Es demasiado para mí";
+ES_UI["Pauze, hulp of stoppen"] = "Pausa, ayuda o parar";
+ES_UI["Wat is er aan de hand?"] = "¿Qué te pasa?";
+ES_UI["Tik op een zin om hem groot te laten zien aan de ander."] = "Toca una frase para enseñársela en grande a la otra persona.";
+ES_UI["Adem rustig in en uit. Je hoeft niet meteen te antwoorden."] = "Respira con calma. No tienes que contestar enseguida.";
+ES_UI["Gevaar of medische hulp nodig? Ga naar Nood"] = "¿Peligro o necesitas un médico? Ve a Emergencia";
+ES_UI["Bekende"] = "Conocido";
+ES_UI["Onbekende (beleefd)"] = "Desconocido (formal)";
+ES_UI["Met wie praat je?"] = "¿Con quién hablas?";
+ES_UI["Wat je zegt als je de ander niet begrijpt, een woord mist of het je even te veel wordt."] = "Qué decir cuando no entiendes a la otra persona, te falta una palabra o es demasiado para ti.";
+ES_UI["Kies wat er aan de hand is, bijvoorbeeld Ik begrijp het niet of Het wordt me te veel. Eronder staan zinnen die dan passen."] = "Elige qué te pasa, por ejemplo No lo entiendo o Es demasiado para mí. Debajo aparecen frases adecuadas.";
+ES_UI["Tik op een zin om hem groot te laten zien, of op 🔊 om hem te laten horen."] = "Toca una frase para mostrarla en grande o 🔊 para que suene.";
+ES_UI["Kies of je met een bekende of een onbekende praat. Bij een onbekende zijn de zinnen beleefd."] = "Elige si hablas con un conocido o con un desconocido. Con un desconocido, las frases son formales.";
