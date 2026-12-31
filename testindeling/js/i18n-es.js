@@ -1936,6 +1936,6 @@ ES_UI["zinnen zelf gezegd zonder hulp"] = "frases dichas sin ayuda";
 ES_UI["Rechtgezet"] = "Bien corregido";
 ES_UI["keer een eigen fout alsnog goed gedaan"] = "veces que has corregido un error tuyo";
 ES_UI["Onthouden"] = "Bien recordado";
-ES_UI["keer iets nog geweten bij Herhalen"] = "veces que aún lo sabías en Repasar";
+ES_UI["keer iets onthouden bij Herhalen"] = "veces que aún lo sabías en Repasar";
 ES_UI["Praatmaker"] = "Buena charla";
 ES_UI["zinnen gezegd bij Praten > Gesprek"] = "frases dichas en Hablar > Conversación";
