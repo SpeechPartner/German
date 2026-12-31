@@ -1939,3 +1939,25 @@ ES_UI["Onthouden"] = "Bien recordado";
 ES_UI["keer iets onthouden bij Herhalen"] = "veces que aún lo sabías en Repasar";
 ES_UI["Praatmaker"] = "Buena charla";
 ES_UI["zinnen gezegd bij Praten > Gesprek"] = "frases dichas en Hablar > Conversación";
+// ES_UI23: ronde 23 (31-12-2026)
+ES_UI["Mijn voortgang"] = "Mi progreso";
+ES_UI["Oefengesprekken"] = "Conversaciones de práctica";
+ES_UI["Je niveau en beste score per gesprek"] = "Tu nivel y tu mejor puntuación en cada conversación";
+ES_UI["Badges voor wat je doet en wat je kunt"] = "Insignias por lo que haces y lo que sabes hacer";
+ES_UI["Wat zonder hulp lukte, ook als pdf"] = "Lo que conseguiste sin ayuda, también en PDF";
+ES_UI["Je eerste en je laatste opname naast elkaar"] = "Tu primera y tu última grabación, una junto a otra";
+ES_UI["Dagen op rij"] = "Días seguidos";
+ES_UI["Doelen gelukt"] = "Objetivos logrados";
+ES_UI["Badges"] = "Insignias";
+ES_UI["Stap {a} van {b}"] = "Paso {a} de {b}";
+ES_UI["Je voortgang per gesprek zie je bij Leren > Mijn voortgang."] = "Tu progreso por conversación está en Aprender > Mi progreso.";
+ES_UI["Bij een onderwerp staat bovenaan een grote knop voor je volgende stap. Dit kan ik nu en Let op staan eronder; tik erop om ze open te klappen."] = "En un tema hay arriba un botón grande para tu siguiente paso. Lo que ya sé hacer y Ojo están debajo; tócalos para abrirlos.";
+Object.keys(ES_UI).forEach(function (k) {
+  var n = k, e = ES_UI[k]; if (typeof e !== "string") return;
+  if (/^(Voortgang|Prestaties|Mijn taaloverzicht|Hoor je vooruitgang) \(bij Leren\)/.test(k)) {
+    n = k.replace("(bij Leren)", "(bij Leren > Mijn voortgang)").replace(/^Voortgang/, "Oefengesprekken");
+    e = e.replace("(en Aprender)", "(en Aprender > Mi progreso)").replace(/^Progreso/, "Conversaciones de práctica");
+  }
+  n = n.replace("Leren > Voortgang", "Leren > Mijn voortgang"); e = e.replace("Aprender > Progreso", "Aprender > Mi progreso");
+  if (n !== k) ES_UI[n] = e;
+});
